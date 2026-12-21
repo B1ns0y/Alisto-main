@@ -1,0 +1,87 @@
+import { useNavigate } from 'react-router-dom';
+import api from '@/middleware/api';
+import { useState, useEffect } from 'react';
+
+interface User {
+  id: string;
+  email: string;
+  name: string;
+}
+
+export const useAuth = () => {
+  const navigate = useNavigate();
+  const [user, setUser] = useState<User | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(true); 
+  
+  // Initialize user data from localStorage on hook mount
+  useEffect(() => {
+    const userId = localStorage.getItem("user_id");
+    const userEmail = localStorage.getItem("user_email");
+    const userName = localStorage.getItem("user_name");
+    
+    if (userId && userEmail) {
+      setUser({
+        id: userId,
+        email: userEmail,
+        name: userName || '',
+      });
+      setIsAuthenticated(true);
+    } else {
+      setUser(null);
+      setIsAuthenticated(false);
+    }
+    setIsLoading(false);
+  }, []);
+  
+  const logout = (): void => {
+    localStorage.removeItem("access_token");
+    localStorage.removeItem("refresh_token");
+    localStorage.removeItem("user_id");
+    localStorage.removeItem("user_email");
+    localStorage.removeItem("user_name");
+    
+    // Update state
+    setUser(null);
+    setIsAuthenticated(false);
+    
+    // Redirect to login page
+    navigate("/login");
+  };
+  
+  const getAuthHeaders = () => {
+    const token = localStorage.getItem("access_token");
+    return {
+      Authorization: token ? `Bearer ${token}` : '',
+      'Content-Type': 'application/json',
+    };
+  };
+  
+  const refreshToken = async (): Promise<boolean> => {
+    try {
+      const refresh = localStorage.getItem("refresh_token");
+      if (!refresh) return false;
+
+      const response = await api.post('/token/refresh/', { refresh });
+
+      if (response.data && response.data.access) {
+        localStorage.setItem("access_token", response.data.access);
+        return true;
+      }
+      return false;
+    } catch (error) {
+      console.error("Failed to refresh token:", error);
+      logout();
+      return false;
+    }
+  };
+  
+  return { 
+    user,
+    isAuthenticated,
+    isLoading, // Add this to the return object
+    logout,
+    getAuthHeaders,
+    refreshToken
+  };
+};

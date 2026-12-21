@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100" fill="none">
+  <defs>
+    <linearGradient id="cloudB" x1="120" y1="8" x2="120" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="70%" stop-color="#f4f9ff" />
+      <stop offset="100%" stop-color="#dcecff" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M40 90h162c19 0 32-12 32-28 0-15-11-27-26-29-4-15-18-26-34-26-14 0-26 7-32 18-14-9-33-5-43 8-4-2-9-3-14-3-18 0-33 12-36 28-14 2-23 12-23 24 0 5 6 8 14 8Z"
+    fill="url(#cloudB)"
+  />
+  <path
+    d="M34 83c4 4 10 7 18 7h150c14 0 25-7 30-18-8 8-19 12-32 12H50c-6 0-11 0-16-1Z"
+    fill="#e8f3ff"
+    opacity="0.65"
+  />
+</svg>
