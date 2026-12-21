@@ -148,9 +148,9 @@ const Privacy: React.FC = () => {
                   1.1 Account Information
                 </h3>
                 <p className="mt-1">
-                  When you register, we collect your full name, username, email
-                  address, and password. Passwords are stored using one-way
-                  cryptographic hashing and are never stored in plain text.
+                  When you register, we collect your full name, username, and
+                  password. Passwords are stored using one-way cryptographic hashing
+                  and are never stored in plain text.
                 </p>
               </div>
               <div>
@@ -158,8 +158,8 @@ const Privacy: React.FC = () => {
                   1.2 Profile Information
                 </h3>
                 <p className="mt-1">
-                  If you choose to upload a profile picture, we store that image to
-                  display in your account sidebar and settings.
+                  When you select an AListō avatar, we store your chosen avatar
+                  selection to display in your account sidebar and settings.
                 </p>
               </div>
               <div>
@@ -189,8 +189,7 @@ const Privacy: React.FC = () => {
                 sessions and devices.
               </li>
               <li>
-                Authenticate your account and send transactional emails you request
-                (such as password reset links).
+                Authenticate your account and protect access to your workspace.
               </li>
               <li>Remember your display and navigation preferences.</li>
               <li>
@@ -251,10 +250,6 @@ const Privacy: React.FC = () => {
               <li>
                 Cloud hosting and managed database infrastructure to serve the
                 application and store your tasks, projects, and account records.
-              </li>
-              <li>
-                An email delivery provider used strictly to send transactional emails
-                you request, such as password reset links.
               </li>
             </ul>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">

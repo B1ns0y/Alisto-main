@@ -8,8 +8,7 @@ class CustomUserSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = CustomUser
-        fields = ['username', 'email', 'avatar', 'password']
-        extra_kwargs = {'email': {'read_only': True}}
+        fields = ['username', 'avatar', 'password']
 
     def validate_avatar(self, value):
         if not value:
@@ -37,7 +36,7 @@ class RegisterSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = CustomUser
-        fields = ["full_name", "username", "email", "password", "confirm_password"]
+        fields = ["full_name", "username", "password", "confirm_password"]
         extra_kwargs = {"password": {"write_only": True}}
 
     def validate(self, data):
@@ -61,8 +60,9 @@ class RegisterSerializer(serializers.ModelSerializer):
         validated_data["last_name"] = " ".join(name_parts[1:]) if len(name_parts) > 1 else ""
 
         try:
-            user = CustomUser.objects.create_user(**validated_data)
-            user.is_active = False
+            password = validated_data.pop("password")
+            user = CustomUser(email=None, is_active=False, **validated_data)
+            user.set_password(password)
             user.save()
             return user
         except Exception as e:

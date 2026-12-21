@@ -124,8 +124,6 @@ const AccountSettings: React.FC = () => {
 
   const displayName =
     username || userQueryData?.username || localStorage.getItem("user_name") || "—";
-  const displayEmail =
-    userQueryData?.email || localStorage.getItem("user_email") || "—";
 
   return (
     <>
@@ -205,12 +203,6 @@ const AccountSettings: React.FC = () => {
           >
             Change username
           </button>
-        </section>
-
-        {/* Email */}
-        <section className="py-6">
-          <h3 className="text-sm font-semibold text-[#252b42]">Email</h3>
-          <p className="mt-1 text-sm text-slate-600 break-all">{displayEmail}</p>
         </section>
 
         {/* Password */}

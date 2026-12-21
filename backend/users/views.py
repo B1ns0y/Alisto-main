@@ -56,10 +56,10 @@ def update_user_details(request):
 
 class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
     def validate(self, attrs):
-        username_or_email = attrs.get("username")  # Can be username or email
+        username = attrs.get("username")
         password = attrs.get("password")
 
-        user = User.objects.filter(username=username_or_email).first() or User.objects.filter(email=username_or_email).first()
+        user = User.objects.filter(username=username).first()
 
         if not user or not user.check_password(password):
             raise serializers.ValidationError("Invalid credentials")
@@ -84,7 +84,7 @@ def update_user_password(request):
     return Response(serializer.errors, status=400)
 
 class RegisterView(generics.CreateAPIView):
-    """Register a new user with email confirmation (but already activated and verified)."""
+    """Register a new user."""
     queryset = CustomUser.objects.all()
     serializer_class = RegisterSerializer
     permission_classes = [AllowAny]
@@ -103,14 +103,10 @@ class RegisterView(generics.CreateAPIView):
         
         user_data = serializer.validated_data
         password = user_data["password"]
-        email = user_data.get("email")
 
         password_error = self.validate_password(password)
         if password_error:
             return Response({"password": [password_error]}, status=status.HTTP_400_BAD_REQUEST)
-
-        if not email:
-            return Response({"email": ["Email is required for registration."]}, status=status.HTTP_400_BAD_REQUEST)
 
         try:
             # Create user and set them as active & verified
@@ -137,7 +133,7 @@ class CustomLoginSerializer(TokenObtainPairSerializer):
         data = super().validate(attrs)
 
         if not self.user.is_active:
-            raise AuthenticationFailed("Your account is not activated. Please verify your email.")
+            raise AuthenticationFailed("Your account is not active.")
 
         data['username'] = self.user.username
         return data
@@ -150,13 +146,7 @@ class UserLoginView(TokenObtainPairView):
         identifier = (request.data.get('username') or '').strip()
         password = request.data.get('password')
 
-        matched_user = (
-            CustomUser.objects.filter(username=identifier).first()
-            or CustomUser.objects.filter(email__iexact=identifier).first()
-        )
-        auth_username = matched_user.username if matched_user else identifier
-
-        if user := authenticate(request=request, username=auth_username, password=password):
+        if user := authenticate(request=request, username=identifier, password=password):
             login(request, user)
             refresh = self.get_serializer().get_token(user)
             return Response({
@@ -166,7 +156,6 @@ class UserLoginView(TokenObtainPairView):
                 "user": {
                     "id": user.id,
                     "username": user.username,
-                    "email": user.email,
                     "full_name": user.full_name}
             },status=status.HTTP_200_OK)
         return Response({'error': 'Invalid Credentials. Please try again'}, status=401)

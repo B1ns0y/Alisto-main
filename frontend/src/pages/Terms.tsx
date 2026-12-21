@@ -163,8 +163,8 @@ const Terms: React.FC = () => {
             <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-base text-slate-600 leading-relaxed">
               <li>You must be at least 13 years old to create an account and use AListō.</li>
               <li>
-                You agree to provide accurate and up-to-date registration details,
-                including a valid email address for account access and password resets.
+                You agree to provide accurate and up-to-date registration details
+                for your account.
               </li>
               <li>
                 You are responsible for safeguarding your password and for all activity

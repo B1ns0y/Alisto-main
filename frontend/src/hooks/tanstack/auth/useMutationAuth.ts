@@ -37,7 +37,6 @@ const useMutationAuth = () => {
                     localStorage.setItem("access_token", data.access);
                     localStorage.setItem("refresh_token", data.refresh);
                     localStorage.setItem("user_id", data.user.id);
-                    localStorage.setItem("user_email", data.user.email);
                     localStorage.setItem("user_name", data.user.username);
 
                     if (rememberMe) {

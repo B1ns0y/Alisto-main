@@ -36,7 +36,6 @@ export interface IUserLoginData {
 
 export interface IUserRegisterData {
   username: string;
-  email:string;
   full_name: string;
   password: string;
   confirm_password: string;
@@ -46,7 +45,6 @@ export interface IUserProfile {
   user_id?: number;
   user_name?: string;
   username?: string;
-  email?: string;
   avatar?: string;
   password?: string;
 }

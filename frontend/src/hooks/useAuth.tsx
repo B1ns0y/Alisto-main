@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react';
 
 interface User {
   id: string;
-  email: string;
   name: string;
 }
 
@@ -17,13 +16,11 @@ export const useAuth = () => {
   // Initialize user data from localStorage on hook mount
   useEffect(() => {
     const userId = localStorage.getItem("user_id");
-    const userEmail = localStorage.getItem("user_email");
     const userName = localStorage.getItem("user_name");
     
-    if (userId && userEmail) {
+    if (userId) {
       setUser({
         id: userId,
-        email: userEmail,
         name: userName || '',
       });
       setIsAuthenticated(true);

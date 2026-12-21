@@ -142,12 +142,12 @@ const Login: React.FC = () => {
                 htmlFor="login-username"
                 className="block text-sm font-medium text-[#252b42] mb-1.5"
               >
-                Username or Email
+                Username
               </label>
               <input
                 id="login-username"
                 className={INPUT_CLASS}
-                placeholder="Enter your username or email"
+                placeholder="Enter your username"
                 type="text"
                 autoComplete="username"
                 value={username}

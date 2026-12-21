@@ -22,7 +22,7 @@ class CustomUser(AbstractUser):
         verbose_name = "User"
         verbose_name_plural = "Users"
 
-    email = models.EmailField(unique=True)
+    email = models.EmailField(unique=True, blank=True, null=True)
     is_verified = models.BooleanField(default=False)
     profile_picture = models.ImageField(upload_to=user_profile_picture_path, blank=True, null=True)
     avatar = models.CharField(max_length=50, choices=AVATAR_CHOICES, default=DEFAULT_AVATAR, blank=True)

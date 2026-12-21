@@ -33,7 +33,7 @@ const SECTIONS: {
   keywords: string;
   icon: React.ComponentType<{ size?: number; className?: string }>;
 }[] = [
-  { id: 'account', label: 'Account', keywords: 'profile photo username email password', icon: UserCircle },
+  { id: 'account', label: 'Account', keywords: 'profile avatar username password', icon: UserCircle },
   { id: 'general', label: 'General', keywords: 'start view default home sidebar collapsed', icon: SlidersHorizontal },
   { id: 'sidebar', label: 'Sidebar', keywords: 'views counts visible upcoming important completed', icon: PanelLeft },
   { id: 'shortcuts', label: 'Shortcuts', keywords: 'keyboard hotkeys keys quick add search', icon: Keyboard },

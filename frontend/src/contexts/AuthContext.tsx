@@ -11,7 +11,6 @@ interface AuthContextType {
 
 interface UserData {
   id: string;
-  email: string;
   name: string;
 }
 
@@ -19,7 +18,6 @@ interface TokenResponse {
   access: string;
   refresh: string;
   user_id: string;
-  email: string;
   name: string;
 }
 
@@ -43,14 +41,12 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     // Check auth status on app load
     const token = localStorage.getItem('access_token');
     const userId = localStorage.getItem('user_id');
-    const userEmail = localStorage.getItem('user_email');
     const userName = localStorage.getItem('user_name');
    
-    if (token && userId && userEmail) {
+    if (token && userId) {
       setIsAuthenticated(true);
       setUser({
         id: userId,
-        email: userEmail,
         name: userName || '',
       });
     }
@@ -60,13 +56,11 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     localStorage.setItem('access_token', tokens.access);
     localStorage.setItem('refresh_token', tokens.refresh);
     localStorage.setItem('user_id', tokens.user_id);
-    localStorage.setItem('user_email', tokens.email);
     localStorage.setItem('user_name', tokens.name);
     
     setIsAuthenticated(true);
     setUser({
       id: tokens.user_id,
-      email: tokens.email,
       name: tokens.name,
     });
     

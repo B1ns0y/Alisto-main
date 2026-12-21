@@ -10,7 +10,6 @@ const Register: React.FC = () => {
   const [formData, setFormData] = useState({
     full_name: "",
     username: "",
-    email: "",
     password: "",
     confirm_password: "",
   });
@@ -144,26 +143,6 @@ const Register: React.FC = () => {
                   required
                 />
               </div>
-            </div>
-
-            <div>
-              <label
-                htmlFor="register-email"
-                className="block text-sm font-medium text-[#252b42] mb-1.5"
-              >
-                Email
-              </label>
-              <input
-                id="register-email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                className={INPUT_CLASS}
-                placeholder="you@example.com"
-                type="email"
-                autoComplete="email"
-                required
-              />
             </div>
 
             <div>
