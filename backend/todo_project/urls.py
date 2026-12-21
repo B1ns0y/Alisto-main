@@ -19,12 +19,9 @@ from todos.views import (
 )
 from users.views import (
     CustomTokenObtainPairView,
-    PasswordResetConfirmView,
-    PasswordResetView,
     RegisterView,
     UserDetailView,
     UserLoginView,
-    VerifyEmailView,
     get_user_details,
     update_user_details,
     update_user_password,
@@ -42,9 +39,6 @@ urlpatterns = [
     path('api/users/user/', get_user_details, name='get_user_details'),
     path('api/users/update/', update_user_details, name='update_user_details'),
     path('api/users/update-password/', update_user_password, name='update_user_password'),
-    path('api/users/password-reset/', PasswordResetView.as_view(), name='password-reset'),
-    path('api/users/password-reset-confirm/<uidb64>/<token>/', PasswordResetConfirmView.as_view(), name='password-reset-confirm'),
-    path('api/users/verify-email/<uidb64>/<token>/', VerifyEmailView.as_view(), name='email-verify'),
     path('api/todos/', get_tasks, name='get-tasks'),
     path('api/todos/dashboard/', get_tasks, name='dashboard'),
     path('api/todos/settings/', UserSettingsView.as_view(), name='settings'),

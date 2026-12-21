@@ -1,6 +1,6 @@
 import { useToast } from "@/hooks/use-toast";
-import { IUserLoginData, IUserRegisterData, IUserResetPassword } from "@/interface/interfaces";
-import { register, resetPassword, resetPasswordConfirm } from "@/services/auth/auth";
+import { IUserLoginData, IUserRegisterData } from "@/interface/interfaces";
+import { register } from "@/services/auth/auth";
 import { loginUser } from "@/services/getUser/userService";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
@@ -20,42 +20,6 @@ const getApiErrorMessage = (err: any, fallback: string): string => {
 };
 
 const useMutationAuth = () => {
-    const useMutationResetPassword = () => {
-        const { toast } = useToast();
-        const navigate = useNavigate();
-        return useMutation({
-            mutationFn: async (data: IUserResetPassword) => resetPasswordConfirm(data),
-            onSuccess: () => {
-                navigate("/login");
-                toast({
-                    title: "Email sent",
-                    description: "Password reset successfully"
-                })
-            },
-            onError: (error: any) => {
-                toast({
-                    title: "Error",
-                    description: error.response?.data?.error || error.message || "Error resetting password"
-                })
-            }
-        })
-    }
-
-    const useMutationResetPasswordEmail = () => {
-        const { toast } = useToast();
-        const navigate = useNavigate();
-        return useMutation({
-            mutationFn: async (email:string) => resetPassword(email),
-            onSuccess: () => {
-                setTimeout(() => navigate("/login"), 2000);
-                toast({
-                    title: "Email sent",
-                    description: "If an account exists for that email, we've sent a password reset link."
-                })
-            },
-        })
-    }
-
     const useMutationLogin = () => {
         const [errorMessage, setErrorMessage] = useState("");
         const navigate = useNavigate();
@@ -118,6 +82,6 @@ const useMutationAuth = () => {
         })
     }
 
-    return { useMutationLogin, useMutationRegister, useMutationResetPasswordEmail, useMutationResetPassword };
+    return { useMutationLogin, useMutationRegister };
 }
 export default useMutationAuth;

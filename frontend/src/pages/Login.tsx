@@ -185,7 +185,7 @@ const Login: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <div className="flex items-center">
               <label
                 htmlFor="rememberMe"
                 className="inline-flex items-center gap-2 text-sm text-slate-600 cursor-pointer select-none"
@@ -199,12 +199,6 @@ const Login: React.FC = () => {
                 />
                 Remember me
               </label>
-              <Link
-                to="/set-password/"
-                className="text-sm font-medium text-[#007AFF] hover:text-[#0066D6] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] rounded-sm"
-              >
-                Forgot password?
-              </Link>
             </div>
 
             <button

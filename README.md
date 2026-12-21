@@ -21,7 +21,7 @@ AListō is a lightweight, responsive personal task management and to-do web app 
 - **Projects & templates:** Organize tasks into color-coded custom projects with **List** and **Board** layouts, or jumpstart a project from built-in starter templates.
 - **Settings & shortcuts:** Update your profile photo, username, and password; customize your default start view, sidebar collapse state, visible views, and task counts; use keyboard shortcuts (`N`, `/`, `S`, `1`–`5`).
 - **Responsive everywhere:** Off-canvas mobile navigation drawer, floating action button (`+`), bottom-sheet task composer, and viewport-safe menus across mobile, tablet, and desktop.
-- **Authentication:** Username/password login and registration with JWT authentication (auto-refresh) and email password reset.
+- **Authentication:** Username/password login and registration with JWT authentication (auto-refresh).
 
 ## Tech Stack
 
@@ -38,7 +38,7 @@ Alisto-main/
 ├── backend/          # Django REST API, auth, tasks & projects models, build.sh
 │   ├── todo_project/ # Settings, URLs, WSGI/ASGI
 │   ├── todos/        # Tasks & projects API
-│   ├── users/        # Auth, profile, password reset API
+│   ├── users/        # Auth & profile API
 │   └── .env.example
 ├── frontend/         # React + Vite + TypeScript client
 │   ├── public/       # Brand & mascot artwork
@@ -71,8 +71,6 @@ cp .env.example .env
 python manage.py migrate
 python manage.py runserver
 ```
-
-> **Note:** When `DEBUG=True` and `EMAIL_HOST_USER` is left blank in `backend/.env`, Django automatically uses the console email backend so password reset links print straight to your terminal.
 
 ### 2. Frontend
 
@@ -110,8 +108,6 @@ This repository includes a [render.yaml](render.yaml) Blueprint that provisions:
    - **`alisto-backend`:**
      - `FRONTEND_URL` = `https://alisto.onrender.com`
      - `CORS_ALLOWED_ORIGINS` = `https://alisto.onrender.com`
-     - `EMAIL_HOST_USER` = your SMTP/Gmail address
-     - `EMAIL_HOST_PASSWORD` = your SMTP/Gmail App Password
 3. Redeploy `alisto` so Vite bakes in `VITE_API_BASE_URL`.
 
 > `SECRET_KEY`, `DEBUG=False`, `DATABASE_URL`, and `RENDER_EXTERNAL_HOSTNAME` are configured automatically by Render and `backend/todo_project/settings.py`.

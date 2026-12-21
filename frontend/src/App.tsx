@@ -8,13 +8,11 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Login from "@/pages/Login";
 import Register from "./pages/Register";
-import SetPassword from "./pages/SetPassword";
 import Dashboard from "./pages/Dashboard";
 import Settings from "./pages/Settings";
 import Terms from "./pages/Terms";
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import Privacy from "./pages/PrivacyPolicy";
-import SetPassword3 from "./pages/SetPassword3";
 import { UserProvider } from "./contexts/UserContext";
 import ProtectedRoute from './components/ProtectedRoute';
 import { AuthProvider } from './contexts/AuthContext';
@@ -48,8 +46,6 @@ const App = () => {
             <Route path="/register" element={<Register />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="/privacy" element={<Privacy />} />
-            <Route path="/set-password/" element={<SetPassword />} />
-            <Route path="/set-password-3/:uidb64/:token" element={<SetPassword3 />} />
 
             {/* Protected routes */}
             <Route element={<ProtectedRoute />}>

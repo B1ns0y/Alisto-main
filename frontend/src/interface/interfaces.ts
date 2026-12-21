@@ -79,10 +79,3 @@ export interface IAddTaskModalProps {
     completed?: boolean;
     important?: boolean;
   }
-
-  export interface IUserResetPassword {
-    password: string;
-    confirm_password: string;
-    uidb64: string;
-    token: string;
-  }
