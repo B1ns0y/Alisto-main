@@ -123,7 +123,9 @@ MEDIA_ROOT = BASE_DIR / 'media'
 # Cloudinary. Without it, files are stored locally (fine for development).
 USE_CLOUDINARY = bool(os.environ.get('CLOUDINARY_URL'))
 if USE_CLOUDINARY:
-    INSTALLED_APPS = ['cloudinary_storage'] + INSTALLED_APPS + ['cloudinary']
+    # Keep after 'django.contrib.staticfiles' so Django's built-in collectstatic
+    # runs (django-cloudinary-storage 0.3.0's override breaks on Django 5.1).
+    INSTALLED_APPS = INSTALLED_APPS + ['cloudinary_storage', 'cloudinary']
 
 STORAGES = {
     'default': {
