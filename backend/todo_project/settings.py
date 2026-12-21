@@ -163,9 +163,6 @@ EMAIL_BACKEND = (
     else 'django.core.mail.backends.smtp.EmailBackend'
 )
 
-EMAIL_REMINDER_ENABLED = True
-REMINDER_HOURS_BEFORE = 2
-
 SESSION_ENGINE = 'django.contrib.sessions.backends.db'
 
 
