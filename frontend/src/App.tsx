@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Routes, Route, Navigate } from "react-router-dom";
 import Home from "./pages/Home";
@@ -37,7 +36,6 @@ const App = () => {
       <AuthProvider>
         <UserProvider>
           <Toaster />
-          <Sonner />
           <Routes>
             {/* Public routes */}
             <Route path="/" element={<Index />} />
