@@ -25,7 +25,7 @@ services:
         sync: false
 
   - type: web
-    name: alisto-frontend
+    name: alisto
     runtime: static
     rootDir: frontend
     buildCommand: "npm install && npm run build"
