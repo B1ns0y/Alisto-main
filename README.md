@@ -2,7 +2,7 @@
   <img src="frontend/public/logomark.png" alt="AListō" width="140" />
 </p>
 <p align="center">
-  <img src="frontend/public/cat.png" alt="AListō pixel-cat mascot" width="120" />
+  <img src="frontend/public/mascot.svg" alt="AListō cat mascot" width="140" />
 </p>
 
 <h3 align="center">Your Plans, Your Moves, AListō Grooves.</h3>
@@ -19,9 +19,9 @@ AListō is a lightweight, responsive personal task management and to-do web app 
   - **Important** — high-priority items front and center
   - **Completed** — grouped by *Today*, *Yesterday*, *This Week*, and *Earlier*, with **Show more** pagination and a **Clear completed** bulk action
 - **Projects & templates:** Organize tasks into color-coded custom projects with **List** and **Board** layouts, or jumpstart a project from built-in starter templates.
-- **Settings & shortcuts:** Update your profile photo, username, and password; customize your default start view, sidebar collapse state, visible views, and task counts; use keyboard shortcuts (`N`, `/`, `S`, `1`–`5`).
+- **Settings & shortcuts:** Choose from 8 custom AListō cat avatars, update your username and password; customize your default start view, sidebar collapse state, visible views, and task counts; use keyboard shortcuts (`N`, `/`, `S`, `1`–`5`).
 - **Responsive everywhere:** Off-canvas mobile navigation drawer, floating action button (`+`), bottom-sheet task composer, and viewport-safe menus across mobile, tablet, and desktop.
-- **Authentication:** Username/password login and registration with JWT authentication (auto-refresh).
+- **Authentication:** Username-only registration and login (no email required) with JWT authentication and auto-refresh.
 
 ## Tech Stack
 
@@ -41,7 +41,7 @@ Alisto-main/
 │   ├── users/        # Auth & profile API
 │   └── .env.example
 ├── frontend/         # React + Vite + TypeScript client
-│   ├── public/       # Brand & mascot artwork
+│   ├── public/       # Brand artwork, SVG mascot & 8 cat avatars
 │   ├── src/
 │   └── .env.example
 └── render.yaml       # Render Blueprint configuration
@@ -104,7 +104,7 @@ This repository includes a [render.yaml](render.yaml) Blueprint that provisions:
 1. In the **Render Dashboard**, choose **New + → Blueprint** and connect this repository (`main` branch).
 2. After the services are created, set the remaining environment variables:
    - **`alisto-todolist`:**
-     - `VITE_API_BASE_URL` = `https://<your-backend>.onrender.com/api` *(include `/api`)*
+     - `VITE_API_BASE_URL` = `https://alisto-backend.onrender.com/api` *(include `/api`)*
    - **`alisto-backend`:**
      - `FRONTEND_URL` = `https://alisto-todolist.onrender.com`
      - `CORS_ALLOWED_ORIGINS` = `https://alisto-todolist.onrender.com`
