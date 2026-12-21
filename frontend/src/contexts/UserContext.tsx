@@ -1,12 +1,15 @@
 import api from "@/middleware/api";
+import { DEFAULT_AVATAR_ID, getAvatarSrc } from "@/constants/avatars";
 import React, { createContext, useState, useContext, ReactNode, useEffect } from "react";
 
 interface UserContextType {
   username: string;
   setUsername: (name: string) => void;
+  avatar: string;
+  setAvatar: (avatarId: string) => void;
   profilePicture: string | null;
   setProfilePicture: (url: string | null) => void;
-  updateUser: (data: { username?: string; profilePicture?: string }) => Promise<void>;
+  updateUser: (data: { username?: string; avatar?: string }) => Promise<void>;
   initializeUser: (userData: any) => void;
 }
 
@@ -14,13 +17,17 @@ const UserContext = createContext<UserContextType | undefined>(undefined);
 
 export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [username, setUsername] = useState("User");
-  const [profilePicture, setProfilePicture] = useState<string | null>(null);
+  const [avatar, setAvatar] = useState<string>(DEFAULT_AVATAR_ID);
+  const [profilePicture, setProfilePicture] = useState<string | null>(
+    getAvatarSrc(DEFAULT_AVATAR_ID)
+  );
 
-  // Function to initialize user with default profile picture
+  // Function to initialize user with default avatar
   const initializeUser = (userData: any) => {
-    // If no profile picture is provided, use the default
+    const nextAvatar = userData.avatar || DEFAULT_AVATAR_ID;
     setUsername(userData.username);
-    setProfilePicture(userData.profile_picture || "https://i.imgur.com/BLpauUN.jpeg");
+    setAvatar(nextAvatar);
+    setProfilePicture(getAvatarSrc(nextAvatar));
   };
 
   // Fetch user data from Django when the app loads
@@ -54,7 +61,7 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   }, []);
 
   // Function to update user details in Django
-  const updateUser = async (data: { username?: string; profilePicture?: string }) => {
+  const updateUser = async (data: { username?: string; avatar?: string }) => {
     const token = localStorage.getItem("access_token");
     
     if (!token) {
@@ -66,7 +73,11 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       const response = await api.put(`/users/update/`, data);
 
       if (data.username) setUsername(response.data.username);
-      if (data.profilePicture) setProfilePicture(response.data.profile_picture || "https://i.imgur.com/BLpauUN.jpeg");
+      if (data.avatar) {
+        const nextAvatar = response.data.avatar || DEFAULT_AVATAR_ID;
+        setAvatar(nextAvatar);
+        setProfilePicture(getAvatarSrc(nextAvatar));
+      }
       return response.data;
     } catch (error) {
       console.error("Error updating user:", error);
@@ -77,6 +88,8 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     <UserContext.Provider value={{ 
       username, 
       setUsername, 
+      avatar,
+      setAvatar,
       profilePicture, 
       setProfilePicture, 
       updateUser,

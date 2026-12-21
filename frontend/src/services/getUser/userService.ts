@@ -14,6 +14,7 @@ export const fetchUserData = async () => {
     const user: IUserProfile = {
       username: res.data.username,
       email: res.data.email,
+      avatar: res.data.avatar,
     };
 
     return user;

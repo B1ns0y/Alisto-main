@@ -18,10 +18,7 @@ from rest_framework import serializers
 from rest_framework_simplejwt.views import TokenObtainPairView
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from rest_framework.permissions import AllowAny, IsAuthenticated
-import logging
 import re
-
-logger = logging.getLogger(__name__)
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.views import APIView
 import datetime
@@ -42,34 +39,6 @@ class UserDetailView(generics.RetrieveUpdateAPIView):
 
     def get_object(self):
         return self.request.user
-
-
-class UploadProfilePictureView(APIView):
-    permission_classes = [IsAuthenticated]
-    parser_classes = (MultiPartParser, FormParser)
-
-    def post(self, request):
-        user = request.user
-        if 'profile_picture' not in request.FILES:
-            return Response({"error": "No image uploaded"}, status=status.HTTP_400_BAD_REQUEST)
-
-        try:
-            user.profile_picture = request.FILES.get("profile_picture")  # Assign uploaded file
-            user.save()  # Save the user instance
-        except Exception as exc:
-            logger.exception("Profile picture upload failed for user %s", user.id)
-            return Response(
-                {"error": f"Upload failed: {type(exc).__name__}: {exc}"},
-                status=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            )
-
-        return Response(
-            {
-                "message": "Profile picture updated successfully",
-                "profile_picture": request.build_absolute_uri(user.profile_picture.url)  # Get full URL
-            }, 
-            status=status.HTTP_200_OK
-        )
 
 
 @api_view(['GET'])

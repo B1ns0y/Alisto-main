@@ -5,7 +5,6 @@ Django settings for todo_project project.
 import os
 from datetime import timedelta
 from pathlib import Path
-from urllib.parse import urlparse
 
 import dj_database_url
 from dotenv import load_dotenv
@@ -119,30 +118,9 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
-# Uploaded media (profile pictures). Render's disk is ephemeral, so when
-# CLOUDINARY_URL is set (cloudinary://<key>:<secret>@<cloud_name>) uploads go to
-# Cloudinary. Without it, files are stored locally (fine for development).
-CLOUDINARY_URL = os.environ.get('CLOUDINARY_URL', '').strip().strip('"').strip("'")
-USE_CLOUDINARY = bool(CLOUDINARY_URL)
-if USE_CLOUDINARY:
-    # Keep after 'django.contrib.staticfiles' so Django's built-in collectstatic
-    # runs (django-cloudinary-storage 0.3.0's override breaks on Django 5.1).
-    INSTALLED_APPS = INSTALLED_APPS + ['cloudinary_storage', 'cloudinary']
-    _parsed_cloudinary = urlparse(CLOUDINARY_URL)
-    if _parsed_cloudinary.scheme == 'cloudinary' and _parsed_cloudinary.hostname:
-        CLOUDINARY_STORAGE = {
-            'CLOUD_NAME': _parsed_cloudinary.hostname,
-            'API_KEY': _parsed_cloudinary.username or '',
-            'API_SECRET': _parsed_cloudinary.password or '',
-        }
-
 STORAGES = {
     'default': {
-        'BACKEND': (
-            'cloudinary_storage.storage.MediaCloudinaryStorage'
-            if USE_CLOUDINARY
-            else 'django.core.files.storage.FileSystemStorage'
-        ),
+        'BACKEND': 'django.core.files.storage.FileSystemStorage',
     },
     'staticfiles': {
         'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',

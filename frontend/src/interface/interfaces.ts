@@ -47,11 +47,13 @@ export interface IUserProfile {
   user_name?: string;
   username?: string;
   email?: string;
+  avatar?: string;
   password?: string;
 }
 
 export interface IUserProfileUpdate {
   username?: string;
+  avatar?: string;
   password?: string;
   confirmPassword?: string;
 }

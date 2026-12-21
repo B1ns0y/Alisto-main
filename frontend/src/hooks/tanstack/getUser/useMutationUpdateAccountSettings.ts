@@ -22,6 +22,20 @@ const useMutationUpdateAccountSettings = () => {
     };
     
 
+    const useMutationUpdateAvatar = () => {
+        const queryClient = useQueryClient();
+        return useMutation({
+            mutationFn: async (data: IUserProfileUpdate) => updateUser(data),
+            onSuccess: (updatedUser) => {
+                queryClient.setQueryData(["user"], (oldData: any) => ({
+                    ...oldData,
+                    avatar: updatedUser.avatar,
+                }));
+                queryClient.invalidateQueries({ queryKey: ["user"] });
+            },
+        });
+    };
+
     const useMutationUpdatePassword = () => {
         const queryClient = useQueryClient();
         return useMutation({
@@ -31,6 +45,6 @@ const useMutationUpdateAccountSettings = () => {
             },
         });
     }
-    return { useMutationUpdateUsername, useMutationUpdatePassword };
+    return { useMutationUpdateUsername, useMutationUpdateAvatar, useMutationUpdatePassword };
 }
 export default useMutationUpdateAccountSettings;

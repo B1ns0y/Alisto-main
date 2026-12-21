@@ -33,7 +33,9 @@ import {
   setSidebarCollapsed,
 } from '@/lib/preferences';
 
-const DEFAULT_PROFILE_PICTURE = "https://i.imgur.com/BLpauUN.jpeg";
+import { DEFAULT_AVATAR_ID, getAvatarSrc } from '@/constants/avatars';
+
+const DEFAULT_PROFILE_PICTURE = getAvatarSrc(DEFAULT_AVATAR_ID);
 
 interface SidebarProps {
   activeTab: string;
@@ -85,7 +87,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   const [visibleViews] = useState<Record<SidebarViewId, boolean>>(() =>
     getVisibleSidebarViews()
   );
-  const { username, setUsername, profilePicture, setProfilePicture } = useUser();
+  const { username, setUsername, setAvatar, profilePicture, setProfilePicture } = useUser();
 
   useEffect(() => {
     const token = localStorage.getItem('access_token');
@@ -104,16 +106,14 @@ const Sidebar: React.FC<SidebarProps> = ({
       .then((data) => {
         if (data?.id) localStorage.setItem("user_id", data.id);
         if (data?.username) setUsername(data.username);
-        if (data?.profile_picture) {
-          setProfilePicture(data.profile_picture);
-        } else {
-          setProfilePicture(DEFAULT_PROFILE_PICTURE);
-        }
+        const nextAvatar = data?.avatar || DEFAULT_AVATAR_ID;
+        setAvatar(nextAvatar);
+        setProfilePicture(getAvatarSrc(nextAvatar));
       })
       .catch((error) => {
         console.error("Error fetching user settings:", error);
       });
-  }, [setUsername, setProfilePicture, toast]);
+  }, [setUsername, setAvatar, setProfilePicture, toast]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {

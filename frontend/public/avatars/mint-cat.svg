@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="mintCatBg" x1="64" y1="0" x2="64" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#cff3e6" />
+      <stop offset="65%" stop-color="#e3f8f0" />
+      <stop offset="100%" stop-color="#f2fcf8" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" fill="url(#mintCatBg)" />
+  <!-- Soft decorative circles -->
+  <circle cx="106" cy="24" r="14" fill="#ffffff" opacity="0.55" />
+  <circle cx="20" cy="34" r="8" fill="#a8e6cf" opacity="0.5" />
+  <path d="M-8 98c0-11 9-19 20-19h104c11 0 20 8 20 19v34H-8V98Z" fill="#ffffff" opacity="0.58" />
+  <!-- Body (tuxedo slate-navy) -->
+  <path d="M24 128c2-22 17-36 40-36s38 14 40 36H24Z" fill="#3a4563" />
+  <!-- White chest bib -->
+  <path d="M46 95c6 12 12 24 18 33 6-9 12-21 18-33H46Z" fill="#ffffff" />
+  <!-- Mint bow tie -->
+  <path d="M64 106l-14-7v14l14-7Zm0 0l14-7v14l-14-7Z" fill="#2ebd85" stroke="#1e9466" stroke-width="1.4" stroke-linejoin="round" />
+  <circle cx="64" cy="106" r="4" fill="#6ee7b7" stroke="#1e9466" stroke-width="1.4" />
+  <!-- Ears -->
+  <path d="M31 54L25 23c-1-3 2-5 5-4l23 14-22 21Z" fill="#3a4563" stroke="#2c354f" stroke-width="1.8" stroke-linejoin="round" />
+  <path d="M35 47l-4-19 16 10-12 9Z" fill="#a8d5c5" />
+  <path d="M97 54l6-31c1-3-2-5-5-4L75 33l22 21Z" fill="#3a4563" stroke="#2c354f" stroke-width="1.8" stroke-linejoin="round" />
+  <path d="M93 47l4-19-16 10 12 9Z" fill="#a8d5c5" />
+  <!-- Head -->
+  <ellipse cx="64" cy="68" rx="37" ry="33" fill="#3a4563" stroke="#2c354f" stroke-width="1.8" />
+  <!-- White tuxedo face blaze -->
+  <path d="M64 56c-12 10-20 20-20 31 0 7 9 13 20 13s20-6 20-13c0-11-8-21-20-31Z" fill="#ffffff" />
+  <!-- Cheeks -->
+  <ellipse cx="42" cy="79" rx="6" ry="3.5" fill="#f9b5c4" opacity="0.65" />
+  <ellipse cx="86" cy="79" rx="6" ry="3.5" fill="#f9b5c4" opacity="0.65" />
+  <!-- Eyes -->
+  <ellipse cx="48" cy="65" rx="4.4" ry="5" fill="#1e2436" />
+  <circle cx="46.5" cy="63" r="1.7" fill="#ffffff" />
+  <ellipse cx="80" cy="65" rx="4.4" ry="5" fill="#1e2436" />
+  <circle cx="78.5" cy="63" r="1.7" fill="#ffffff" />
+  <!-- Thin round glasses -->
+  <circle cx="48" cy="65" r="11" stroke="#6ee7b7" stroke-width="2.4" fill="#ffffff" fill-opacity="0.12" />
+  <circle cx="80" cy="65" r="11" stroke="#6ee7b7" stroke-width="2.4" fill="#ffffff" fill-opacity="0.12" />
+  <path d="M59 64c2.8-2 7.2-2 10 0" stroke="#6ee7b7" stroke-width="2.4" stroke-linecap="round" />
+  <!-- Nose & focused smile -->
+  <path d="M61 75.5c0-1.3 1.4-2.2 3-2.2s3 .9 3 2.2c0 1.2-1.6 2.5-3 2.5s-3-1.3-3-2.5Z" fill="#ef9eb2" />
+  <path d="M59 80.5c1.8 2 3.4 2 5 0 1.6 2 3.2 2 5 0" stroke="#2c354f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

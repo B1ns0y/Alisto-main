@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="lavenderCatBg" x1="64" y1="0" x2="64" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#dfd6ff" />
+      <stop offset="65%" stop-color="#eee9ff" />
+      <stop offset="100%" stop-color="#f7f4ff" />
+    </linearGradient>
+    <linearGradient id="lavenderCatCollar" x1="36" y1="100" x2="92" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#6d28d9" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" fill="url(#lavenderCatBg)" />
+  <!-- Pastel cloud -->
+  <path d="M-8 94c0-10 8-18 18-18 4 0 8 1 11 3 5-9 15-15 26-15 15 0 27 11 29 26h28c11 0 20 9 20 20v22H-8V94Z" fill="#ffffff" opacity="0.72" />
+  <!-- Twinkles -->
+  <circle cx="24" cy="24" r="2.8" fill="#ffffff" />
+  <circle cx="102" cy="22" r="2.2" fill="#ffffff" />
+  <path d="M104 38l1.6 4.2 4.2 1.6-4.2 1.6-1.6 4.2-1.6-4.2-4.2-1.6 4.2-1.6 1.6-4.2Z" fill="#b79cff" />
+  <!-- Body -->
+  <path d="M24 128c2-22 17-36 40-36s38 14 40 36H24Z" fill="#d9d4eb" stroke="#b9b0d8" stroke-width="2" />
+  <!-- Collar & crescent moon charm -->
+  <path d="M35 98c9 8 19 12 29 12s20-4 29-12" stroke="url(#lavenderCatCollar)" stroke-width="7" stroke-linecap="round" />
+  <circle cx="64" cy="112" r="7.5" fill="#fde68a" stroke="#b45309" stroke-width="1.2" />
+  <circle cx="67.2" cy="110.2" r="5.6" fill="#7c3aed" />
+  <!-- Ears -->
+  <path d="M31 54L25 23c-1-3 2-5 5-4l23 14-22 21Z" fill="#d9d4eb" stroke="#b9b0d8" stroke-width="2" stroke-linejoin="round" />
+  <path d="M35 47l-4-19 16 10-12 9Z" fill="#f3c6e3" />
+  <path d="M97 54l6-31c1-3-2-5-5-4L75 33l22 21Z" fill="#d9d4eb" stroke="#b9b0d8" stroke-width="2" stroke-linejoin="round" />
+  <path d="M93 47l4-19-16 10 12 9Z" fill="#f3c6e3" />
+  <!-- Head -->
+  <ellipse cx="64" cy="68" rx="37" ry="33" fill="#d9d4eb" stroke="#b9b0d8" stroke-width="2" />
+  <!-- Soft cream forehead patch -->
+  <ellipse cx="64" cy="79" rx="14" ry="9.5" fill="#f4f1fc" />
+  <!-- Cheeks -->
+  <ellipse cx="42" cy="76" rx="6.8" ry="4" fill="#f2a6d0" opacity="0.58" />
+  <ellipse cx="86" cy="76" rx="6.8" ry="4" fill="#f2a6d0" opacity="0.58" />
+  <!-- Soft dreamy eyes -->
+  <ellipse cx="48" cy="65" rx="5.2" ry="6" fill="#322c4a" />
+  <circle cx="46.2" cy="62.6" r="2.2" fill="#ffffff" />
+  <circle cx="50" cy="67.8" r="1" fill="#ffffff" opacity="0.85" />
+  <ellipse cx="80" cy="65" rx="5.2" ry="6" fill="#322c4a" />
+  <circle cx="78.2" cy="62.6" r="2.2" fill="#ffffff" />
+  <circle cx="82" cy="67.8" r="1" fill="#ffffff" opacity="0.85" />
+  <!-- Nose & gentle smile -->
+  <path d="M60.8 74c0-1.4 1.5-2.3 3.2-2.3s3.2.9 3.2 2.3c0 1.3-1.8 2.7-3.2 2.7s-3.2-1.4-3.2-2.7Z" fill="#d98eb8" />
+  <path d="M58.5 79.2c1.8 2.2 3.8 2.2 5.5 0 1.7 2.2 3.7 2.2 5.5 0" stroke="#322c4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Whiskers -->
+  <path d="M26 71l11 2M25 77l11-1M102 71l-11 2M103 77l-11-1" stroke="#aba1cc" stroke-width="1.8" stroke-linecap="round" />
+</svg>

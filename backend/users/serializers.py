@@ -7,15 +7,24 @@ from django.contrib.auth.tokens import default_token_generator
 from django.core.mail import send_mail
 from django.conf import settings
 from django.core.exceptions import ValidationError
-from .models import CustomUser  
+from .models import AVATAR_CHOICES, CustomUser, DEFAULT_AVATAR
 
 class CustomUserSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True, required=False)
-    
+
     class Meta:
         model = CustomUser
-        fields = ['username', 'profile_picture', 'password']
-    
+        fields = ['username', 'email', 'avatar', 'password']
+        extra_kwargs = {'email': {'read_only': True}}
+
+    def validate_avatar(self, value):
+        if not value:
+            return DEFAULT_AVATAR
+        valid_ids = {choice[0] for choice in AVATAR_CHOICES}
+        if value not in valid_ids:
+            raise serializers.ValidationError("Invalid avatar selection.")
+        return value
+
     def update(self, instance, validated_data):
         password = validated_data.pop('password', None)
         

@@ -1,6 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
-import { useQueryClient } from "@tanstack/react-query";
-import { Upload } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { Check } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import EditUsernameModal from "../components/modals/EditUsernameModal";
 import EditPasswordModal from "../components/modals/EditPasswordModal";
@@ -8,30 +7,28 @@ import { useUser } from "@/contexts/UserContext";
 import { useQueryUser } from "@/hooks/tanstack/getUser/useQueryUser";
 import useMutationUpdateAccountSettings from "@/hooks/tanstack/getUser/useMutationUpdateAccountSettings";
 import { IUserProfileUpdate } from "@/interface/interfaces";
-import api from "@/middleware/api";
-
-const DEFAULT_PROFILE_PICTURE = "https://i.imgur.com/BLpauUN.jpeg";
+import {
+  AVATARS,
+  DEFAULT_AVATAR_ID,
+  getAvatarOption,
+  getAvatarSrc,
+} from "@/constants/avatars";
+import { cn } from "@/lib/utils";
 
 const AccountSettings: React.FC = () => {
-  const { username, setUsername, profilePicture, setProfilePicture } = useUser();
-  const queryClient = useQueryClient();
+  const { username, setUsername, avatar, setAvatar, setProfilePicture } = useUser();
   const { data: userQueryData } = useQueryUser();
   const [showEditUsernameModal, setShowEditUsernameModal] = useState(false);
   const [showEditPasswordModal, setShowEditPasswordModal] = useState(false);
-  const [isUploading, setIsUploading] = useState(false);
-  const [localPreview, setLocalPreview] = useState<string | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
 
-  useEffect(() => {
-    return () => {
-      if (localPreview) URL.revokeObjectURL(localPreview);
-    };
-  }, [localPreview]);
-
-  const { useMutationUpdateUsername, useMutationUpdatePassword } =
-    useMutationUpdateAccountSettings();
+  const {
+    useMutationUpdateUsername,
+    useMutationUpdateAvatar,
+    useMutationUpdatePassword,
+  } = useMutationUpdateAccountSettings();
   const { mutate: updateUsername } = useMutationUpdateUsername();
+  const { mutate: updateAvatar, isPending: isSavingAvatar } = useMutationUpdateAvatar();
   const { mutate: updatePassword } = useMutationUpdatePassword();
 
   useEffect(() => {
@@ -44,6 +41,13 @@ const AccountSettings: React.FC = () => {
       });
     }
   }, [toast]);
+
+  useEffect(() => {
+    if (userQueryData?.avatar && userQueryData.avatar !== avatar) {
+      setAvatar(userQueryData.avatar);
+      setProfilePicture(getAvatarSrc(userQueryData.avatar));
+    }
+  }, [userQueryData?.avatar, avatar, setAvatar, setProfilePicture]);
 
   const handleUsernameUpdate = (data: IUserProfileUpdate) => {
     const token = localStorage.getItem("access_token");
@@ -74,45 +78,49 @@ const AccountSettings: React.FC = () => {
     updatePassword(data);
   };
 
-  const handlePhotoSelected = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  const handleSelectAvatar = (nextAvatarId: string) => {
+    if (nextAvatarId === avatar || isSavingAvatar) return;
 
-    const objectUrl = URL.createObjectURL(file);
-    setLocalPreview(objectUrl);
-
-    const formData = new FormData();
-    formData.append("profile_picture", file);
-
-    setIsUploading(true);
-    try {
-      const response = await api.post("/user/upload-profile-picture/", formData, {
-        headers: { "Content-Type": "multipart/form-data" },
-      });
-      if (response.data?.profile_picture) {
-        const separator = response.data.profile_picture.includes("?") ? "&" : "?";
-        setProfilePicture(`${response.data.profile_picture}${separator}t=${Date.now()}`);
-      }
-      await queryClient.invalidateQueries({ queryKey: ["user"] });
+    const token = localStorage.getItem("access_token");
+    if (!token) {
       toast({
-        title: "Photo updated",
-        description: "Your profile photo has been saved.",
-      });
-    } catch {
-      toast({
-        title: "Upload failed",
-        description: "Could not upload profile photo. Please try another image.",
+        title: "Authentication Error",
+        description: "You are not logged in. Please log in to update your avatar.",
         variant: "destructive",
       });
-    } finally {
-      setLocalPreview(null);
-      URL.revokeObjectURL(objectUrl);
-      setIsUploading(false);
-      if (fileInputRef.current) fileInputRef.current.value = "";
+      return;
     }
+
+    const previousAvatar = avatar || DEFAULT_AVATAR_ID;
+    setAvatar(nextAvatarId);
+    setProfilePicture(getAvatarSrc(nextAvatarId));
+
+    updateAvatar(
+      { avatar: nextAvatarId },
+      {
+        onSuccess: (updatedUser) => {
+          const savedId = updatedUser?.avatar || nextAvatarId;
+          setAvatar(savedId);
+          setProfilePicture(getAvatarSrc(savedId));
+          toast({
+            title: "Avatar updated",
+            description: `You're now using ${getAvatarOption(savedId).label}.`,
+          });
+        },
+        onError: () => {
+          setAvatar(previousAvatar);
+          setProfilePicture(getAvatarSrc(previousAvatar));
+          toast({
+            title: "Update failed",
+            description: "Could not save your avatar. Please try again.",
+            variant: "destructive",
+          });
+        },
+      }
+    );
   };
 
-  const avatarSrc = localPreview || profilePicture || DEFAULT_PROFILE_PICTURE;
+  const activeAvatar = getAvatarOption(avatar || userQueryData?.avatar);
 
   const displayName =
     username || userQueryData?.username || localStorage.getItem("user_name") || "—";
@@ -122,42 +130,65 @@ const AccountSettings: React.FC = () => {
   return (
     <>
       <div className="divide-y divide-slate-200/80">
-        {/* Photo */}
+        {/* Avatar */}
         <section className="pb-6">
-          <h3 className="text-sm font-semibold text-[#252b42] mb-3">Photo</h3>
-          <div className="flex flex-wrap items-center gap-4">
-            <div className="w-16 h-16 rounded-2xl bg-slate-100 ring-1 ring-slate-200 overflow-hidden shrink-0">
+          <h3 className="text-sm font-semibold text-[#252b42] mb-3">Avatar</h3>
+          <div className="flex items-center gap-4 mb-5">
+            <div className="w-16 h-16 rounded-2xl bg-slate-100 ring-1 ring-slate-200 shadow-sm overflow-hidden shrink-0">
               <img
-                key={avatarSrc}
-                src={avatarSrc}
+                src={activeAvatar.src}
                 className="w-full h-full object-cover"
-                alt="Profile"
-                onError={(e) => {
-                  e.currentTarget.src = DEFAULT_PROFILE_PICTURE;
-                }}
+                alt={activeAvatar.label}
               />
             </div>
-            <div>
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/*"
-                className="hidden"
-                onChange={handlePhotoSelected}
-              />
-              <button
-                type="button"
-                disabled={isUploading}
-                onClick={() => fileInputRef.current?.click()}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 px-3.5 py-2 text-sm font-medium text-[#252b42] shadow-sm transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]"
-              >
-                <Upload size={15} />
-                {isUploading ? "Uploading..." : "Change photo"}
-              </button>
-              <p className="mt-1.5 text-xs text-slate-500">
-                JPG, PNG, or WebP. Displayed in your sidebar profile.
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-[#252b42]">
+                {activeAvatar.label}
+              </p>
+              <p className="mt-0.5 text-xs text-slate-500">
+                Choose an AListō avatar. Displayed in your sidebar profile.
               </p>
             </div>
+          </div>
+
+          <div
+            role="group"
+            aria-label="Choose an avatar"
+            className="grid grid-cols-4 gap-3 max-w-md"
+          >
+            {AVATARS.map((item) => {
+              const isSelected = item.id === activeAvatar.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  disabled={isSavingAvatar}
+                  aria-pressed={isSelected}
+                  aria-label={item.label}
+                  onClick={() => handleSelectAvatar(item.id)}
+                  className={cn(
+                    "group relative aspect-square rounded-2xl overflow-hidden bg-slate-100 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-offset-2 disabled:opacity-70",
+                    isSelected
+                      ? "ring-2 ring-[#007AFF] ring-offset-2 shadow-sm"
+                      : "ring-1 ring-slate-200 hover:ring-slate-300 hover:scale-[1.03]"
+                  )}
+                >
+                  <img
+                    src={item.src}
+                    alt={item.label}
+                    className="w-full h-full object-cover"
+                  />
+                  {isSelected && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-1.5 right-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#007AFF] text-white shadow-sm"
+                    >
+                      <Check size={12} strokeWidth={3} />
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
         </section>
 
