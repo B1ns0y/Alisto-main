@@ -186,7 +186,7 @@ class RegisterView(generics.CreateAPIView):
                 def send_email_task():
                     try:
                         subject = 'Welcome to AListō! Confirm Your Email'
-                        from_email = settings.EMAIL_HOST_USER
+                        from_email = settings.DEFAULT_FROM_EMAIL
                         to_email = [email]
 
                         email_message = EmailMultiAlternatives(subject, plain_text, from_email, to_email)
