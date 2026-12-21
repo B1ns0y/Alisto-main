@@ -18,7 +18,10 @@ from rest_framework import serializers
 from rest_framework_simplejwt.views import TokenObtainPairView
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from rest_framework.permissions import AllowAny, IsAuthenticated
+import logging
 import re
+
+logger = logging.getLogger(__name__)
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.views import APIView
 import datetime
@@ -50,8 +53,15 @@ class UploadProfilePictureView(APIView):
         if 'profile_picture' not in request.FILES:
             return Response({"error": "No image uploaded"}, status=status.HTTP_400_BAD_REQUEST)
 
-        user.profile_picture = request.FILES.get("profile_picture")  # Assign uploaded file
-        user.save()  # Save the user instance
+        try:
+            user.profile_picture = request.FILES.get("profile_picture")  # Assign uploaded file
+            user.save()  # Save the user instance
+        except Exception as exc:
+            logger.exception("Profile picture upload failed for user %s", user.id)
+            return Response(
+                {"error": f"Upload failed: {type(exc).__name__}: {exc}"},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            )
 
         return Response(
             {

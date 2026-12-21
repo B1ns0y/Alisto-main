@@ -5,6 +5,7 @@ Django settings for todo_project project.
 import os
 from datetime import timedelta
 from pathlib import Path
+from urllib.parse import urlparse
 
 import dj_database_url
 from dotenv import load_dotenv
@@ -121,11 +122,19 @@ MEDIA_ROOT = BASE_DIR / 'media'
 # Uploaded media (profile pictures). Render's disk is ephemeral, so when
 # CLOUDINARY_URL is set (cloudinary://<key>:<secret>@<cloud_name>) uploads go to
 # Cloudinary. Without it, files are stored locally (fine for development).
-USE_CLOUDINARY = bool(os.environ.get('CLOUDINARY_URL'))
+CLOUDINARY_URL = os.environ.get('CLOUDINARY_URL', '').strip().strip('"').strip("'")
+USE_CLOUDINARY = bool(CLOUDINARY_URL)
 if USE_CLOUDINARY:
     # Keep after 'django.contrib.staticfiles' so Django's built-in collectstatic
     # runs (django-cloudinary-storage 0.3.0's override breaks on Django 5.1).
     INSTALLED_APPS = INSTALLED_APPS + ['cloudinary_storage', 'cloudinary']
+    _parsed_cloudinary = urlparse(CLOUDINARY_URL)
+    if _parsed_cloudinary.scheme == 'cloudinary' and _parsed_cloudinary.hostname:
+        CLOUDINARY_STORAGE = {
+            'CLOUD_NAME': _parsed_cloudinary.hostname,
+            'API_KEY': _parsed_cloudinary.username or '',
+            'API_SECRET': _parsed_cloudinary.password or '',
+        }
 
 STORAGES = {
     'default': {
@@ -141,6 +150,28 @@ STORAGES = {
 }
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+        },
+    },
+    'loggers': {
+        'django.request': {
+            'handlers': ['console'],
+            'level': 'ERROR',
+            'propagate': False,
+        },
+        'users': {
+            'handlers': ['console'],
+            'level': 'ERROR',
+            'propagate': False,
+        },
+    },
+}
 
 
 # Django REST Framework

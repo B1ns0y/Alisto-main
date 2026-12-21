@@ -3,7 +3,7 @@ from django.db import models
 from django.core.files.base import ContentFile
 import io
 import uuid
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, UnidentifiedImageError
 
 PROFILE_PICTURE_MAX_SIZE = 256  # px (width/height)
 PROFILE_PICTURE_QUALITY = 70    # WebP quality
@@ -41,9 +41,10 @@ class CustomUser(AbstractUser):
         if pic and not getattr(pic, '_committed', True):
             try:
                 compressed = compress_profile_picture(pic.file)
-                self.profile_picture.save(compressed.name, compressed, save=False)
-            except Exception:
-                pass  # not a valid image: let normal validation/storage handle it
+                self.profile_picture = compressed
+            except (UnidentifiedImageError, OSError):
+                if hasattr(pic.file, 'seek'):
+                    pic.file.seek(0)
         super().save(*args, **kwargs)
 
     def __str__(self):
