@@ -118,9 +118,20 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
+# Uploaded media (profile pictures). Render's disk is ephemeral, so when
+# CLOUDINARY_URL is set (cloudinary://<key>:<secret>@<cloud_name>) uploads go to
+# Cloudinary. Without it, files are stored locally (fine for development).
+USE_CLOUDINARY = bool(os.environ.get('CLOUDINARY_URL'))
+if USE_CLOUDINARY:
+    INSTALLED_APPS = ['cloudinary_storage'] + INSTALLED_APPS + ['cloudinary']
+
 STORAGES = {
     'default': {
-        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+        'BACKEND': (
+            'cloudinary_storage.storage.MediaCloudinaryStorage'
+            if USE_CLOUDINARY
+            else 'django.core.files.storage.FileSystemStorage'
+        ),
     },
     'staticfiles': {
         'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
