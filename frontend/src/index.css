@@ -92,6 +92,40 @@ img {
   -webkit-touch-callout: none;
 }
 
+.slide-in {
+  animation: slide-in 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform;
+  backface-visibility: hidden;
+  contain: layout paint;
+  z-index: 10;
+}
+
+.slide-in-right {
+  animation: slide-in-right 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform;
+  backface-visibility: hidden;
+  contain: layout paint;
+  z-index: 10;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .blur-effect {
   animation: blur-effect 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
   will-change: transform, opacity;
@@ -109,6 +143,8 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .slide-in,
+  .slide-in-right,
   .blur-effect,
   .animate-cloud,
   .animate-float,

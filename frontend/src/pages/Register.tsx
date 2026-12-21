@@ -70,9 +70,9 @@ const Register: React.FC = () => {
             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] h-auto opacity-90 pointer-events-none select-none z-0"
           />
           <img
-            src="/cat.png"
-            alt="Pixel art cat resting on a desktop computer displaying the AListō logo"
-            className="relative z-10 w-[80%] h-auto [image-rendering:pixelated]"
+            src="/mascot.svg"
+            alt="AListō cat mascot resting on a desktop computer displaying the AListō logo"
+            className="relative z-10 w-[88%] h-auto animate-float motion-reduce:animate-none"
           />
         </div>
       </header>
@@ -246,7 +246,7 @@ const Register: React.FC = () => {
       </main>
 
       {/* Right Cloud Showcase Panel */}
-      <aside className="hidden md:flex md:w-1/2 relative flex-col justify-between p-10 lg:p-14 bg-[url('/clouds.png')] bg-cover bg-center md:rounded-l-[40px] border-l border-slate-200/70 overflow-hidden">
+      <aside className="hidden md:flex md:w-1/2 relative flex-col justify-between p-10 lg:p-14 bg-[url('/clouds.png')] bg-cover bg-center md:rounded-l-[40px] border-l border-slate-200/70 overflow-hidden slide-in-right">
         <div className="relative z-10 flex justify-end">
           <Link
             to="/"
@@ -272,9 +272,9 @@ const Register: React.FC = () => {
               className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[88%] h-auto opacity-90 pointer-events-none select-none z-0"
             />
             <img
-              src="/cat.png"
-              alt="Pixel art cat resting on a desktop computer displaying the AListō logo"
-              className="relative z-10 w-[78%] h-auto [image-rendering:pixelated]"
+              src="/mascot.svg"
+              alt="AListō cat mascot resting on a desktop computer displaying the AListō logo"
+              className="relative z-10 w-[86%] h-auto animate-float motion-reduce:animate-none will-change-transform"
             />
           </div>
         </div>

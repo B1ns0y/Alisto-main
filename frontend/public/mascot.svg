@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none">
+  <defs>
+    <linearGradient id="mascotMonitorBody" x1="160" y1="96" x2="160" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e8f1fb" />
+    </linearGradient>
+    <linearGradient id="mascotScreenBg" x1="160" y1="112" x2="160" y2="206" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f2f8ff" />
+    </linearGradient>
+    <linearGradient id="mascotBase" x1="160" y1="230" x2="160" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f4f8fd" />
+      <stop offset="100%" stop-color="#dce7f5" />
+    </linearGradient>
+    <linearGradient id="mascotKeyboard" x1="160" y1="248" x2="160" y2="296" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#dfe9f6" />
+    </linearGradient>
+    <linearGradient id="mascotCatFur" x1="160" y1="30" x2="160" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#96a0b7" />
+      <stop offset="100%" stop-color="#7c87a1" />
+    </linearGradient>
+    <filter id="mascotSoftShadow" x="12" y="264" width="296" height="44" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+  </defs>
+
+  <!-- Soft ground shadow -->
+  <ellipse cx="160" cy="292" rx="116" ry="11" fill="#252b42" opacity="0.10" filter="url(#mascotSoftShadow)" />
+
+  <!-- Subtle floating sparkles -->
+  <path d="M52 72l2.2 6 6 2.2-6 2.2-2.2 6-2.2-6-6-2.2 6-2.2 2.2-6Z" fill="#007AFF" opacity="0.35" />
+  <path d="M270 60l1.8 4.8 4.8 1.8-4.8 1.8-1.8 4.8-1.8-4.8-4.8-1.8 4.8-1.8 1.8-4.8Z" fill="#28C858" opacity="0.45" />
+  <circle cx="258" cy="96" r="3" fill="#9bc7fa" opacity="0.8" />
+
+  <!-- ===== MODERN DESKTOP COMPUTER ===== -->
+  <!-- Monitor outer casing -->
+  <rect x="52" y="96" width="216" height="134" rx="22" fill="url(#mascotMonitorBody)" stroke="#252b42" stroke-width="2.5" />
+  <!-- Subtle inner bevel highlight -->
+  <rect x="55" y="99" width="210" height="128" rx="19" stroke="#ffffff" stroke-width="2" opacity="0.8" />
+
+  <!-- Screen recess -->
+  <rect x="69" y="112" width="182" height="94" rx="13" fill="url(#mascotScreenBg)" stroke="#c7d8ec" stroke-width="2" />
+
+  <!-- Subtle task-list lines inside screen for productivity charm -->
+  <circle cx="88" cy="134" r="3.5" fill="#28C858" opacity="0.28" />
+  <rect x="97" y="131.5" width="24" height="5" rx="2.5" fill="#d3e3f6" />
+  <circle cx="88" cy="150" r="3.5" fill="#007AFF" opacity="0.2" />
+  <rect x="97" y="147.5" width="18" height="5" rx="2.5" fill="#dde9f7" />
+  <circle cx="210" cy="186" r="3" fill="#007AFF" opacity="0.18" />
+  <rect x="218" y="183.5" width="18" height="5" rx="2.5" fill="#dde9f7" />
+
+  <!-- Iconic AListō A + Green Checkmark emblem on screen -->
+  <g transform="translate(160 159)">
+    <!-- Blue 'A' -->
+    <path d="M-28 22L-7-23c1.8-3.8 5.2-5.5 8.5-5.5s6.7 1.7 8.5 5.5L31 22c-3.5 1.5-7.6 1.2-10.6-1.2l-6.6-15.4c-3-7-6.8-12.5-12.3-12.5S-7.8-1.6-10.8 5.4L-17.4 20.8c-3 2.4-7.1 2.7-10.6 1.2Z" fill="#007AFF" />
+    <!-- Green checkmark swoosh crossing the A -->
+    <path d="M-31 1c4.5-2.2 9.8-1.4 13.6 2L-4 15.2 26.5-24c2.4-2.8 5-3.8 7.5-3.2L1.5 22.8c-2.6 3.1-6.9 3.6-10 1L-31 1Z" fill="#28C858" stroke="#f8fbff" stroke-width="1.8" stroke-linejoin="round" />
+  </g>
+
+  <!-- Screen soft glass sheen -->
+  <path d="M84 113h44l-26 92H78l6-92Z" fill="#ffffff" opacity="0.45" />
+
+  <!-- Bottom monitor bezel buttons (nod to original CRT's 3 dots) -->
+  <circle cx="144" cy="218" r="2.8" fill="#9fb2ca" />
+  <rect x="153" y="215.5" width="14" height="5" rx="2.5" fill="#7c8fa8" />
+  <circle cx="176" cy="218" r="2.8" fill="#28C858" />
+
+  <!-- Monitor stand / desktop console bar -->
+  <path d="M124 230h72l8 16H116l8-16Z" fill="url(#mascotBase)" stroke="#252b42" stroke-width="2.5" stroke-linejoin="round" />
+  <!-- Sleek accent slot (nod to original floppy drive + blue tab) -->
+  <rect x="176" y="236" width="18" height="3.5" rx="1.75" fill="#9fb2ca" />
+  <rect x="186" y="234" width="10" height="2.6" rx="1.3" fill="#007AFF" />
+
+  <!-- Angled modern keyboard -->
+  <path d="M46 248h228l18 33c2.4 4.4-.8 9.8-5.8 9.8H33.8c-5 0-8.2-5.4-5.8-9.8l18-33Z" fill="url(#mascotKeyboard)" stroke="#252b42" stroke-width="2.5" stroke-linejoin="round" />
+
+  <!-- Keyboard key rows -->
+  <g fill="#c9d8eb">
+    <!-- Row 1 -->
+    <rect x="57" y="256" width="18" height="6" rx="2" />
+    <rect x="79" y="256" width="18" height="6" rx="2" />
+    <rect x="101" y="256" width="18" height="6" rx="2" />
+    <rect x="123" y="256" width="18" height="6" rx="2" />
+    <rect x="145" y="256" width="18" height="6" rx="2" />
+    <rect x="167" y="256" width="18" height="6" rx="2" />
+    <rect x="189" y="256" width="18" height="6" rx="2" />
+    <rect x="211" y="256" width="18" height="6" rx="2" />
+    <!-- Amber accent key 1 (homage to original!) -->
+    <rect x="234" y="256" width="24" height="6" rx="2" fill="#f59e0b" />
+
+    <!-- Row 2 -->
+    <rect x="51" y="266" width="22" height="6" rx="2" />
+    <rect x="77" y="266" width="19" height="6" rx="2" />
+    <rect x="100" y="266" width="19" height="6" rx="2" />
+    <rect x="123" y="266" width="19" height="6" rx="2" />
+    <rect x="146" y="266" width="19" height="6" rx="2" />
+    <rect x="169" y="266" width="19" height="6" rx="2" />
+    <rect x="192" y="266" width="19" height="6" rx="2" />
+    <rect x="215" y="266" width="19" height="6" rx="2" />
+    <!-- Amber accent key 2 (homage to original!) -->
+    <rect x="238" y="266" width="27" height="6" rx="2" fill="#f59e0b" />
+
+    <!-- Row 3 (spacebar row) -->
+    <rect x="44" y="276" width="28" height="6.5" rx="2.2" />
+    <rect x="77" y="276" width="24" height="6.5" rx="2.2" />
+    <rect x="106" y="276" width="104" height="6.5" rx="2.5" fill="#b4c8e2" />
+    <rect x="215" y="276" width="24" height="6.5" rx="2.2" />
+    <rect x="244" y="276" width="28" height="6.5" rx="2.2" fill="#007AFF" />
+  </g>
+
+  <!-- ===== MODERNIZED TABBY CAT LOAFING ON TOP ===== -->
+  <!-- Curled tabby tail with white tip on the left -->
+  <path d="M114 91c-20 0-32-12-30-28 1.5-11 10-18 19-16 6 1.5 9 7 6 12-2 3.5-6 3.8-8.5 1.8" stroke="#252b42" stroke-width="14" stroke-linecap="round" fill="none" />
+  <path d="M114 91c-20 0-32-12-30-28 1.5-11 10-18 19-16 6 1.5 9 7 6 12-2 3.5-6 3.8-8.5 1.8" stroke="#8892aa" stroke-width="9.5" stroke-linecap="round" fill="none" />
+  <!-- White tail tip -->
+  <path d="M97 48c4-1 8 1 10.5 4.5" stroke="#ffffff" stroke-width="9.5" stroke-linecap="round" />
+  <!-- Tail tabby stripes -->
+  <path d="M84 74l9-3M82 62l9 1" stroke="#58627a" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Contact shadow under cat on top edge of monitor -->
+  <ellipse cx="164" cy="96.5" rx="48" ry="4" fill="#252b42" opacity="0.14" />
+
+  <!-- Loaf body -->
+  <path d="M110 95c0-24 14-36 38-36h26c24 0 40 12 40 36 0 4-3 6-7 6h-90c-4 0-7-2-7-6Z" fill="url(#mascotCatFur)" stroke="#252b42" stroke-width="2.5" stroke-linejoin="round" />
+  <!-- Back tabby stripes on body -->
+  <path d="M126 67c2 6 3 12 3 18M136 62c2 7 3 14 3 21M146 60c1.5 6 2 11 2 17" stroke="#58627a" stroke-width="3.5" stroke-linecap="round" />
+
+  <!-- White belly / chest fur -->
+  <path d="M168 65c17 0 32 11 35 28H154c2-15 6-28 14-28Z" fill="#ffffff" />
+
+  <!-- Ears (matching the 8 avatar style) -->
+  <path d="M160 51l-5-22c-.8-3.2 2.4-5.4 5.2-3.6l16 11-16.2 14.6Z" fill="url(#mascotCatFur)" stroke="#252b42" stroke-width="2.5" stroke-linejoin="round" />
+  <path d="M162 46l-3.2-15 11.4 7.8-8.2 7.2Z" fill="#ffccd8" />
+  <path d="M210 51l5-22c.8-3.2-2.4-5.4-5.2-3.6l-16 11L210 51Z" fill="url(#mascotCatFur)" stroke="#252b42" stroke-width="2.5" stroke-linejoin="round" />
+  <path d="M208 46l3.2-15-11.4 7.8 8.2 7.2Z" fill="#ffccd8" />
+
+  <!-- Head -->
+  <ellipse cx="185" cy="64" rx="31" ry="27" fill="url(#mascotCatFur)" stroke="#252b42" stroke-width="2.5" />
+
+  <!-- White forehead blaze & muzzle (classic homage to cat.png) -->
+  <path d="M185 45c-6 8-12 16-12 25 0 9 5.5 16 12 16s12-7 12-16c0-9-6-17-12-25Z" fill="#ffffff" />
+  <ellipse cx="185" cy="74" rx="17" ry="11" fill="#ffffff" />
+
+  <!-- Tabby forehead stripes -->
+  <path d="M174 42l2 7M185 38v8M196 42l-2 7" stroke="#58627a" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Soft blush cheeks -->
+  <ellipse cx="164" cy="71" rx="6" ry="3.4" fill="#ffb8c9" opacity="0.7" />
+  <ellipse cx="206" cy="71" rx="6" ry="3.4" fill="#ffb8c9" opacity="0.7" />
+
+  <!-- Peaceful sleepy/happy closed eyes -->
+  <path d="M164 63.5c2.6-3.8 7.8-3.8 10.4 0" stroke="#252b42" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M195.6 63.5c2.6-3.8 7.8-3.8 10.4 0" stroke="#252b42" stroke-width="2.6" stroke-linecap="round" />
+
+  <!-- Cute pink nose & gentle smile -->
+  <path d="M182 70c0-1.3 1.3-2.2 3-2.2s3 .9 3 2.2c0 1.2-1.5 2.5-3 2.5s-3-1.3-3-2.5Z" fill="#f29ab2" />
+  <path d="M180 74.5c1.8 2 3.3 2 5 0 1.7 2 3.2 2 5 0" stroke="#252b42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Delicate whiskers -->
+  <path d="M148 67l9 1.5M147 73l9.5-1M222 67l-9 1.5M223 73l-9.5-1" stroke="#475569" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />
+
+  <!-- Subtle AListō #007AFF collar + tiny green bell dot -->
+  <path d="M164 87c7 4 14 5.5 21 5.5s14-1.5 21-5.5" stroke="#007AFF" stroke-width="4.5" stroke-linecap="round" />
+  <circle cx="185" cy="94" r="4" fill="#28C858" stroke="#252b42" stroke-width="1.6" />
+
+  <!-- Tucked white loaf paws resting on top of the monitor -->
+  <ellipse cx="163" cy="96" rx="11" ry="5.8" fill="#ffffff" stroke="#252b42" stroke-width="2.2" />
+  <ellipse cx="204" cy="96" rx="11" ry="5.8" fill="#ffffff" stroke="#252b42" stroke-width="2.2" />
+  <!-- Tiny toe lines -->
+  <path d="M160 95v4M166 95v4M201 95v4M207 95v4" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" />
+</svg>

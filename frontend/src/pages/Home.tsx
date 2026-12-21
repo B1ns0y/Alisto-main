@@ -4,10 +4,12 @@ import { CalendarCheck, Search, Star } from "lucide-react";
 import AlistoWordmark from "@/components/AlistoWordmark";
 
 const CLOUDS = [
-  { src: "/cloud-a.svg", top: "7%", left: "4%", width: "w-48 md:w-64", opacity: 0.78 },
-  { src: "/cloud-b.svg", top: "14%", left: "74%", width: "w-36 md:w-48", opacity: 0.68 },
-  { src: "/cloud-c.svg", top: "36%", left: "14%", width: "w-44 md:w-56", opacity: 0.65 },
-  { src: "/cloud-a.svg", top: "32%", left: "80%", width: "w-40 md:w-56", opacity: 0.7 },
+  { src: "/cloud-a.svg", top: "6%", width: "w-56 md:w-72", opacity: 0.9, duration: "46s", delay: "-6s" },
+  { src: "/cloud-b.svg", top: "16%", width: "w-36 md:w-48", opacity: 0.75, duration: "38s", delay: "-22s" },
+  { src: "/cloud-c.svg", top: "24%", width: "w-52 md:w-64", opacity: 0.85, duration: "62s", delay: "-14s" },
+  { src: "/cloud-b.svg", top: "34%", width: "w-44 md:w-56", opacity: 0.7, duration: "54s", delay: "-36s" },
+  { src: "/cloud-a.svg", top: "40%", width: "w-48 md:w-60", opacity: 0.65, duration: "72s", delay: "-48s" },
+  { src: "/cloud-c.svg", top: "46%", width: "w-40 md:w-52", opacity: 0.8, duration: "48s", delay: "-30s" },
 ] as const;
 
 const FEATURES = [
@@ -97,9 +99,9 @@ const Home: React.FC = () => {
               className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[88%] h-auto pointer-events-none select-none z-0"
             />
             <img
-              src="/cat.png"
-              alt="Pixel art cat resting on a desktop computer displaying the AListō logo"
-              className="relative z-10 w-[78%] h-auto [image-rendering:pixelated]"
+              src="/mascot.svg"
+              alt="AListō cat mascot resting on a desktop computer displaying the AListō logo"
+              className="relative z-10 w-[86%] h-auto animate-float motion-reduce:animate-none will-change-transform"
             />
           </div>
         </section>
@@ -154,11 +156,12 @@ const Home: React.FC = () => {
             key={`${cloud.src}-${index}`}
             src={cloud.src}
             alt=""
-            className={`absolute h-auto ${cloud.width}`}
+            className={`absolute left-0 h-auto ${cloud.width} animate-cloud motion-reduce:animate-none will-change-transform`}
             style={{
               top: cloud.top,
-              left: cloud.left,
               opacity: cloud.opacity,
+              animationDuration: cloud.duration,
+              animationDelay: cloud.delay,
             }}
           />
         ))}
