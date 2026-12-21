@@ -2,6 +2,7 @@ services:
   - type: web
     name: alisto-backend
     runtime: python
+    plan: free
     rootDir: backend
     buildCommand: "bash build.sh"
     startCommand: "gunicorn todo_project.wsgi:application"
