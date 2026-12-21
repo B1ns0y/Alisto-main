@@ -144,7 +144,7 @@ const AccountSettings: React.FC = () => {
                 {activeAvatar.label}
               </p>
               <p className="mt-0.5 text-xs text-slate-500">
-                Choose an AListō avatar. Displayed in your sidebar profile.
+                Choose an AListō avatar for your sidebar profile
               </p>
             </div>
           </div>
@@ -165,10 +165,10 @@ const AccountSettings: React.FC = () => {
                   aria-label={item.label}
                   onClick={() => handleSelectAvatar(item.id)}
                   className={cn(
-                    "group relative aspect-square rounded-2xl overflow-hidden bg-slate-100 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-offset-2 disabled:opacity-70",
+                    "group relative aspect-square rounded-2xl overflow-hidden bg-slate-100 transition-[box-shadow,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-offset-2 disabled:opacity-70",
                     isSelected
                       ? "ring-2 ring-[#007AFF] ring-offset-2 shadow-sm"
-                      : "ring-1 ring-slate-200 hover:ring-slate-300 hover:scale-[1.03]"
+                      : "ring-1 ring-slate-200 hover:ring-slate-300"
                   )}
                 >
                   <img

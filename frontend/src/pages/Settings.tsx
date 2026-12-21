@@ -99,7 +99,7 @@ const Settings: React.FC = () => {
         {/* Left Settings Rail */}
         <aside className="w-full md:w-64 shrink-0 bg-slate-50/70 border-b md:border-b-0 md:border-r border-slate-200/80 p-4 flex flex-col gap-3">
           <div className="flex items-center justify-between px-1">
-            <h1 className="text-lg font-extrabold tracking-tight text-[#252b42]">
+            <h1 className="text-lg font-semibold tracking-[-0.02em] text-[#252b42]">
               Settings
             </h1>
             <Link
@@ -119,7 +119,7 @@ const Settings: React.FC = () => {
             />
             <input
               type="text"
-              placeholder="Search settings..."
+              placeholder="Search"
               aria-label="Search settings"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -148,7 +148,7 @@ const Settings: React.FC = () => {
               );
             })}
             {filteredSections.length === 0 && (
-              <p className="px-3 py-2 text-xs text-slate-400">No matching sections.</p>
+              <p className="px-3 py-2 text-xs text-slate-400">No matching sections</p>
             )}
           </nav>
 

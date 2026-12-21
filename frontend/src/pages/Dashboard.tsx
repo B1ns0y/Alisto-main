@@ -666,32 +666,32 @@ const Dashboard: React.FC = () => {
             {/* Compact Scoped Overview Strip */}
             {showOverviewStrip && (
               <div className="grid grid-cols-3 gap-2 sm:gap-3">
-                <div className="bg-white border border-slate-200/80 rounded-2xl px-3 py-2.5 sm:px-4 sm:py-3.5 shadow-sm flex flex-col items-start sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2">
+                <div className="bg-white border border-slate-200/80 rounded-xl p-3 sm:p-4 shadow-sm flex flex-col items-start sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-2">
                   <span className="text-xs font-medium text-slate-500">Remaining</span>
-                  <span className="text-base sm:text-lg font-extrabold text-[#252b42] tabular-nums">
+                  <span className="text-base sm:text-lg font-semibold text-[#252b42] tabular-nums">
                     {stripRemaining}
                   </span>
                 </div>
-                <div className="bg-white border border-slate-200/80 rounded-2xl px-3 py-2.5 sm:px-4 sm:py-3.5 shadow-sm flex flex-col items-start sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2">
+                <div className="bg-white border border-slate-200/80 rounded-xl p-3 sm:p-4 shadow-sm flex flex-col items-start sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-2">
                   <span className="text-xs font-medium text-slate-500">Due Today</span>
-                  <span className="text-base sm:text-lg font-extrabold text-[#007AFF] tabular-nums">
+                  <span className="text-base sm:text-lg font-semibold text-[#007AFF] tabular-nums">
                     {stripDueToday}
                   </span>
                 </div>
-                <div className="relative overflow-hidden bg-white border border-slate-200/80 rounded-2xl px-3 py-2.5 sm:px-4 sm:py-3.5 shadow-sm flex flex-col items-start sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2">
+                <div className="relative overflow-hidden bg-white border border-slate-200/80 rounded-xl p-3 sm:p-4 shadow-sm flex flex-col items-start sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-2">
                   <span className="text-xs font-medium text-slate-500">Completed</span>
                   <div className="flex items-baseline gap-1.5">
-                    <span className="text-base sm:text-lg font-extrabold text-[#252b42] tabular-nums">
+                    <span className="text-base sm:text-lg font-semibold text-[#252b42] tabular-nums">
                       {stripCompleted}
                     </span>
-                    <span className="text-[11px] font-semibold text-[#28C858] tabular-nums">
+                    <span className="text-[11px] font-medium text-[#28C858] tabular-nums">
                       {stripPct}%
                     </span>
                   </div>
                   <div
                     aria-hidden="true"
-                    className="absolute bottom-0 left-0 h-1 bg-[#28C858] transition-[width] duration-300"
-                    style={{ width: `${stripPct}%` }}
+                    className="absolute bottom-0 left-0 right-0 h-1 bg-[#28C858] origin-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    style={{ transform: `scaleX(${stripPct / 100})` }}
                   />
                 </div>
               </div>
@@ -702,10 +702,10 @@ const Dashboard: React.FC = () => {
                 {/* To Do Column */}
                 <div className="rounded-2xl bg-slate-100/80 border border-slate-200/80 p-4 space-y-3">
                   <div className="flex items-center justify-between px-1">
-                    <h2 className="text-xs font-bold uppercase tracking-wider text-slate-600">
+                    <h2 className="text-xs font-medium text-slate-500">
                       To Do
                     </h2>
-                    <span className="text-xs font-semibold text-slate-500 bg-white border border-slate-200 px-2 py-0.5 rounded-full">
+                    <span className="text-xs font-medium text-slate-400 tabular-nums">
                       {upcomingTasks.filter((t) => !t.completed).length}
                     </span>
                   </div>
@@ -747,10 +747,10 @@ const Dashboard: React.FC = () => {
                 {/* Completed Column */}
                 <div className="rounded-2xl bg-slate-100/80 border border-slate-200/80 p-4 space-y-3">
                   <div className="flex items-center justify-between px-1">
-                    <h2 className="text-xs font-bold uppercase tracking-wider text-slate-600">
+                    <h2 className="text-xs font-medium text-slate-500">
                       Completed
                     </h2>
-                    <span className="text-xs font-semibold text-[#28C858] bg-white border border-slate-200 px-2 py-0.5 rounded-full">
+                    <span className="text-xs font-medium text-[#28C858] tabular-nums">
                       {upcomingTasks.filter((t) => t.completed).length}
                     </span>
                   </div>
@@ -830,7 +830,7 @@ const Dashboard: React.FC = () => {
         type="button"
         onClick={startAddTask}
         aria-label="Add task"
-        className="md:hidden fixed bottom-5 right-5 z-30 h-14 w-14 rounded-full bg-[#007AFF] hover:bg-[#0066D6] active:bg-[#0057B8] text-white shadow-lg shadow-blue-500/30 flex items-center justify-center transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-offset-2"
+        className="md:hidden fixed bottom-5 right-5 z-30 h-14 w-14 rounded-full bg-[#007AFF] hover:bg-[#0066D6] active:bg-[#0057B8] text-white shadow-md flex items-center justify-center transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-offset-2"
       >
         <Plus size={24} />
       </button>

@@ -76,7 +76,7 @@ const TaskItem: React.FC<TaskItemProps> = ({
   return (
     <div
       className={cn(
-        'bg-white border border-slate-200/80 rounded-2xl p-3.5 sm:p-4 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-[box-shadow,opacity,transform,border-color] duration-200',
+        'bg-white border border-slate-200/80 rounded-xl p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:border-slate-300 transition-[border-color,opacity] duration-150',
         task.completed && 'opacity-70 bg-slate-50/70',
         isMenuOpen && 'ring-2 ring-[#007AFF]/20 border-[#007AFF]/40'
       )}

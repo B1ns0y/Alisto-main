@@ -265,7 +265,7 @@ const TaskList: React.FC<TaskListProps> = ({
         >
           <EmptyIcon size={24} strokeWidth={1.9} aria-hidden="true" />
         </div>
-        <h3 className="text-base sm:text-lg font-bold tracking-tight text-[#252b42]">
+        <h3 className="text-base sm:text-lg font-semibold tracking-tight text-[#252b42]">
           {emptyConfig.title}
         </h3>
         <p className="text-sm text-slate-500 mt-1.5 max-w-sm mx-auto leading-relaxed">
@@ -277,8 +277,8 @@ const TaskList: React.FC<TaskListProps> = ({
             onClick={emptyConfig.onAction}
             className={
               emptyConfig.isSecondary
-                ? 'mt-5 inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-[#252b42] border border-slate-200 text-sm font-semibold px-4 py-2 rounded-xl shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-offset-2'
-                : 'mt-5 inline-flex items-center gap-2 bg-[#007AFF] hover:bg-[#0066D6] active:bg-[#0057B8] text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-md shadow-blue-500/20 transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-offset-2'
+                ? 'mt-5 inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-[#252b42] border border-slate-200 text-sm font-medium px-4 py-2 rounded-lg shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-offset-2'
+                : 'mt-5 inline-flex items-center gap-2 bg-[#007AFF] hover:bg-[#0066D6] active:bg-[#0057B8] text-white text-sm font-medium px-5 py-2.5 rounded-lg shadow-sm transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-offset-2'
             }
           >
             {!emptyConfig.isSecondary && <Plus size={16} />}
@@ -298,7 +298,7 @@ const TaskList: React.FC<TaskListProps> = ({
             if (items.length === 0) return null;
             return (
               <div key={bucket} className="space-y-2.5">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 sticky top-0 bg-[#F6F9FC]/90 backdrop-blur-sm py-2 z-10">
+                <h3 className="text-xs font-medium text-slate-500 sticky top-0 bg-[#F6F9FC] py-2 z-10">
                   {bucket} · {items.length}
                 </h3>
                 <div className="space-y-3">
@@ -338,7 +338,7 @@ const TaskList: React.FC<TaskListProps> = ({
           .sort((a, b) => new Date(a).getTime() - new Date(b).getTime())
           .map((dateStr) => (
             <div key={dateStr} className="space-y-2.5">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 sticky top-0 bg-[#F6F9FC]/90 backdrop-blur-sm py-2 z-10">
+              <h3 className="text-xs font-medium text-slate-500 sticky top-0 bg-[#F6F9FC] py-2 z-10">
                 {formatDate(new Date(dateStr))}
               </h3>
               <div className="space-y-3">

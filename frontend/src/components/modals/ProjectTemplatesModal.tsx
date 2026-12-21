@@ -159,7 +159,7 @@ const ProjectTemplatesModal: React.FC<ProjectTemplatesModalProps> = ({
         {/* Left Category Rail */}
         <aside className="w-full md:w-56 shrink-0 bg-slate-50/70 border-b md:border-b-0 md:border-r border-slate-200/80 p-4 flex flex-col gap-3">
           <div className="flex items-center justify-between px-1">
-            <h2 className="text-base font-extrabold tracking-tight text-[#252b42]">
+            <h2 className="text-base font-semibold tracking-[-0.02em] text-[#252b42]">
               Templates
             </h2>
             <button

@@ -47,11 +47,7 @@ const Register: React.FC = () => {
   return (
     <div className="min-h-dvh flex flex-col md:flex-row bg-white overflow-x-hidden font-sans">
       {/* Mobile Cloud Header */}
-      <header className="md:hidden relative w-full bg-[url('/clouds.png')] bg-cover bg-center rounded-b-[32px] px-5 pt-5 pb-6 shadow-[0_12px_32px_-12px_rgba(0,122,255,0.16)] overflow-hidden shrink-0">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-sky-50/45 via-transparent to-transparent"
-        />
+      <header className="md:hidden relative w-full bg-[url('/clouds.png')] bg-cover bg-center rounded-b-3xl px-5 pt-5 pb-6 border-b border-slate-200/70 overflow-hidden shrink-0">
         <div className="relative z-10 flex items-center justify-between">
           <Link
             to="/"
@@ -61,7 +57,7 @@ const Register: React.FC = () => {
           </Link>
           <Link
             to="/login"
-            className="bg-white/90 hover:bg-white text-[#252b42] border border-white/90 text-xs font-semibold px-3.5 py-1.5 rounded-xl shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]"
+            className="bg-white hover:bg-slate-50 text-[#252b42] border border-slate-200/80 text-xs font-medium px-3.5 py-1.5 rounded-lg shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]"
           >
             Log in
           </Link>
@@ -76,19 +72,19 @@ const Register: React.FC = () => {
           <img
             src="/cat.png"
             alt="Pixel art cat resting on a desktop computer displaying the AListō logo"
-            className="relative z-10 w-[80%] h-auto [image-rendering:pixelated] animate-float motion-reduce:animate-none drop-shadow-sm"
+            className="relative z-10 w-[80%] h-auto [image-rendering:pixelated]"
           />
         </div>
       </header>
 
       {/* Left Form Panel */}
-      <main className="flex-1 flex flex-col justify-start md:justify-center items-center px-5 py-7 sm:px-10 sm:py-10 bg-white blur-effect">
+      <main className="flex-1 flex flex-col justify-start md:justify-center items-center px-5 py-8 sm:px-10 sm:py-10 bg-white blur-effect">
         <div className="w-full max-w-md">
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#252b42]">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#252b42]">
             Create your account
           </h1>
           <p className="mt-2 text-sm text-slate-500">
-            Start organizing your daily tasks with AListō.
+            Start organizing your daily tasks with AListō
           </p>
 
           {errors.length > 0 && (
@@ -213,7 +209,7 @@ const Register: React.FC = () => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full bg-[#007AFF] hover:bg-[#0066D6] active:bg-[#0057B8] text-white font-semibold py-2.5 px-4 rounded-xl shadow-md shadow-blue-500/20 transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-offset-2"
+              className="w-full bg-[#007AFF] hover:bg-[#0066D6] active:bg-[#0057B8] text-white font-medium py-2.5 px-4 rounded-xl shadow-sm transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-offset-2"
             >
               {isSubmitting ? "Creating account..." : "Create account"}
             </button>
@@ -250,12 +246,7 @@ const Register: React.FC = () => {
       </main>
 
       {/* Right Cloud Showcase Panel */}
-      <aside className="hidden md:flex md:w-1/2 relative flex-col justify-between p-10 lg:p-14 bg-[url('/clouds.png')] bg-cover bg-center md:rounded-l-[64px] shadow-[0_20px_60px_-15px_rgba(0,122,255,0.18)] overflow-hidden slide-in-right">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-sky-50/40 via-transparent to-transparent"
-        />
-
+      <aside className="hidden md:flex md:w-1/2 relative flex-col justify-between p-10 lg:p-14 bg-[url('/clouds.png')] bg-cover bg-center md:rounded-l-[40px] border-l border-slate-200/70 overflow-hidden">
         <div className="relative z-10 flex justify-end">
           <Link
             to="/"
@@ -266,8 +257,8 @@ const Register: React.FC = () => {
         </div>
 
         <div className="relative z-10 text-center my-auto py-8">
-          <h2 className="text-4xl lg:text-5xl font-extrabold tracking-tight text-[#252b42]">
-            Welcome <span className="text-[#007AFF]">Back!</span>
+          <h2 className="text-4xl lg:text-5xl font-semibold tracking-[-0.02em] text-[#252b42]">
+            Welcome back
           </h2>
           <p className="mt-3 text-base text-slate-600 max-w-sm mx-auto">
             Already have an account? Sign in to pick up right where you left off.
@@ -283,7 +274,7 @@ const Register: React.FC = () => {
             <img
               src="/cat.png"
               alt="Pixel art cat resting on a desktop computer displaying the AListō logo"
-              className="relative z-10 w-[78%] h-auto [image-rendering:pixelated] animate-float motion-reduce:animate-none will-change-transform drop-shadow-sm"
+              className="relative z-10 w-[78%] h-auto [image-rendering:pixelated]"
             />
           </div>
         </div>
@@ -291,7 +282,7 @@ const Register: React.FC = () => {
         <div className="relative z-10 flex justify-center">
           <Link
             to="/login"
-            className="bg-white/90 hover:bg-white text-[#252b42] border border-white/90 font-semibold px-6 py-2.5 rounded-xl shadow-sm transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-offset-2"
+            className="bg-white hover:bg-slate-50 text-[#252b42] border border-slate-200/80 font-medium px-6 py-2.5 rounded-lg shadow-sm transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-offset-2"
           >
             Log in
           </Link>

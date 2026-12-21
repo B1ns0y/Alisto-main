@@ -296,7 +296,7 @@ const Sidebar: React.FC<SidebarProps> = ({
             {dropdownOpen && (
               <div
                 className={cn(
-                  'absolute top-full mt-2 bg-white shadow-xl rounded-2xl z-40 border border-slate-200/80 overflow-hidden animate-in',
+                  'absolute top-full mt-2 bg-white shadow-lg rounded-2xl z-40 border border-slate-200/80 overflow-hidden animate-in',
                   isMobileDrawer
                     ? 'left-0 right-0 w-auto'
                     : isCollapsed
@@ -430,7 +430,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         <div className="px-3 py-3.5 shrink-0">
           <button
             type="button"
-            className="w-full h-10 bg-[#007AFF] hover:bg-[#0066D6] active:bg-[#0057B8] text-white font-semibold pl-[15px] pr-3 rounded-xl shadow-md shadow-blue-500/20 flex items-center overflow-hidden transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-offset-2"
+            className="w-full h-10 bg-[#007AFF] hover:bg-[#0066D6] active:bg-[#0057B8] text-white font-medium px-3 rounded-lg shadow-sm flex items-center overflow-hidden transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-offset-2"
             onClick={() => {
               closeIfMobile();
               setShowAddTaskModal(true);
@@ -513,7 +513,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                 <button
                   type="button"
                   onClick={() => setProjectsExpanded((prev) => !prev)}
-                  className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500 hover:text-[#252b42] transition-colors"
+                  className="flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-[#252b42] transition-colors"
                 >
                   <ChevronDown
                     size={13}
@@ -669,7 +669,7 @@ const Sidebar: React.FC<SidebarProps> = ({
       {mobileOpen && (
         <>
           <div
-            className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm md:hidden animate-fade-in"
+            className="fixed inset-0 z-40 bg-slate-900/30 md:hidden animate-fade-in"
             onClick={onCloseMobile}
             aria-hidden="true"
           />
@@ -677,7 +677,7 @@ const Sidebar: React.FC<SidebarProps> = ({
             role="dialog"
             aria-modal="true"
             aria-label="Navigation menu"
-            className="fixed inset-y-0 left-0 z-50 w-[min(20rem,85vw)] bg-white border-r border-slate-200/80 shadow-2xl flex flex-col h-dvh md:hidden select-none"
+            className="fixed inset-y-0 left-0 z-50 w-[min(20rem,85vw)] bg-white border-r border-slate-200/80 shadow-lg flex flex-col h-dvh md:hidden select-none"
           >
             {renderSidebarContent(true)}
           </aside>

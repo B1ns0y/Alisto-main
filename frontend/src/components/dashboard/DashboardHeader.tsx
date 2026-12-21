@@ -46,7 +46,7 @@ const DashboardHeader: React.FC<DashboardHeaderProps> = ({
 
   const getHeaderSubtitle = () => {
     if (activeProject) {
-      return activeProject.description || 'Organize tasks inside this project.';
+      return activeProject.description || 'Organize tasks inside this project';
     }
     switch (activeTab) {
       case 'today':
@@ -56,18 +56,18 @@ const DashboardHeader: React.FC<DashboardHeaderProps> = ({
           day: 'numeric',
         });
       case 'upcoming':
-        return 'Plan ahead with scheduled deadlines.';
+        return 'Plan ahead with scheduled deadlines';
       case 'important':
-        return 'Your highest-priority items in one place.';
+        return 'Your highest-priority items in one place';
       case 'completed':
-        return 'Everything you have already wrapped up.';
+        return 'Everything you have already wrapped up';
       default:
-        return 'All your active to-dos across every view.';
+        return 'All your active to-dos across every view';
     }
   };
 
   return (
-    <header className="bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 animate-fade-in">
+    <header className="bg-white border-b border-slate-200/80 px-4 sm:px-6 lg:px-8 py-4 animate-fade-in">
       <div className="max-w-4xl mx-auto w-full flex flex-wrap items-center justify-between gap-3 sm:gap-4">
       <div className="flex items-center gap-2.5 min-w-0 flex-1">
         {onOpenMobileMenu && (
@@ -89,7 +89,7 @@ const DashboardHeader: React.FC<DashboardHeaderProps> = ({
                 style={{ backgroundColor: activeProject.color || '#007AFF' }}
               />
             )}
-            <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#252b42] truncate">
+            <h1 className="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-[#252b42] truncate">
               {getHeaderTitle()}
             </h1>
           </div>
@@ -175,11 +175,11 @@ const DashboardHeader: React.FC<DashboardHeaderProps> = ({
           <input
             id="dashboard-search-input"
             type="text"
-            placeholder="Search tasks..."
+            placeholder="Search"
             aria-label="Search tasks"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 bg-slate-50/70 pl-10 pr-9 py-2 text-sm text-[#252b42] placeholder:text-slate-400 focus:bg-white focus:border-[#007AFF] focus:outline-none focus:ring-4 focus:ring-[#007AFF]/10 transition-colors"
+            className="w-full rounded-lg border border-slate-200 bg-slate-50/70 pl-10 pr-9 py-2 text-sm text-[#252b42] placeholder:text-slate-400 focus:bg-white focus:border-[#007AFF] focus:outline-none focus:ring-4 focus:ring-[#007AFF]/10 transition-colors"
           />
           {searchQuery && (
             <button

@@ -102,7 +102,7 @@ const Terms: React.FC = () => {
       <div className="flex-1 w-full max-w-6xl mx-auto flex flex-col md:flex-row px-4 sm:px-6 md:px-8 py-8 md:py-12 gap-8 animate-fade-in">
         {/* Table of Contents */}
         <aside className="md:w-64 shrink-0 md:sticky md:top-6 md:self-start bg-white md:bg-transparent border border-slate-200/80 md:border-none p-4 sm:p-5 md:p-0 rounded-2xl">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+          <h2 className="text-xs font-medium text-slate-500 mb-3">
             Table of Contents
           </h2>
           <ul className="space-y-2 text-sm text-slate-600">
@@ -125,7 +125,7 @@ const Terms: React.FC = () => {
             <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-[#007AFF]/10 text-[#007AFF]">
               Legal
             </span>
-            <h1 className="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#252b42]">
+            <h1 className="mt-3 text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#252b42]">
               Terms of Service
             </h1>
             <p className="mt-2 text-sm text-slate-500">

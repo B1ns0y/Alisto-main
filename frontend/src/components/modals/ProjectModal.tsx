@@ -190,7 +190,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
             <button
               type="submit"
               disabled={!canSubmit}
-              className="px-5 py-2 rounded-xl bg-[#007AFF] hover:bg-[#0066D6] active:bg-[#0057B8] text-white text-sm font-semibold shadow-md shadow-blue-500/20 transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0"
+              className="px-5 py-2 rounded-lg bg-[#007AFF] hover:bg-[#0066D6] active:bg-[#0057B8] text-white text-sm font-medium shadow-sm transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isSaving ? "Saving..." : isEditMode ? "Save changes" : "Create project"}
             </button>

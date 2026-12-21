@@ -4,12 +4,10 @@ import { CalendarCheck, Search, Star } from "lucide-react";
 import AlistoWordmark from "@/components/AlistoWordmark";
 
 const CLOUDS = [
-  { src: "/cloud-a.svg", top: "6%", width: "w-56 md:w-72", opacity: 0.9, duration: "46s", delay: "-6s" },
-  { src: "/cloud-b.svg", top: "16%", width: "w-36 md:w-48", opacity: 0.75, duration: "38s", delay: "-22s" },
-  { src: "/cloud-c.svg", top: "24%", width: "w-52 md:w-64", opacity: 0.85, duration: "62s", delay: "-14s" },
-  { src: "/cloud-b.svg", top: "34%", width: "w-44 md:w-56", opacity: 0.7, duration: "54s", delay: "-36s" },
-  { src: "/cloud-a.svg", top: "40%", width: "w-48 md:w-60", opacity: 0.65, duration: "72s", delay: "-48s" },
-  { src: "/cloud-c.svg", top: "46%", width: "w-40 md:w-52", opacity: 0.8, duration: "48s", delay: "-30s" },
+  { src: "/cloud-a.svg", top: "7%", left: "4%", width: "w-48 md:w-64", opacity: 0.78 },
+  { src: "/cloud-b.svg", top: "14%", left: "74%", width: "w-36 md:w-48", opacity: 0.68 },
+  { src: "/cloud-c.svg", top: "36%", left: "14%", width: "w-44 md:w-56", opacity: 0.65 },
+  { src: "/cloud-a.svg", top: "32%", left: "80%", width: "w-40 md:w-56", opacity: 0.7 },
 ] as const;
 
 const FEATURES = [
@@ -17,19 +15,19 @@ const FEATURES = [
     icon: CalendarCheck,
     title: "Focus on Today",
     description:
-      "Filter your list by Today so you only see what needs attention right now.",
+      "Filter your list by Today so you only see what needs attention right now",
   },
   {
     icon: Star,
     title: "Flag What Matters",
     description:
-      "Mark important tasks and set deadlines with dates and times so nothing slips.",
+      "Mark important tasks and set deadlines with dates and times so nothing slips",
   },
   {
     icon: Search,
     title: "Find Anything Fast",
     description:
-      "Search, edit, and check off your to-dos in seconds across desktop and mobile.",
+      "Search, edit, and check off your to-dos in seconds across desktop and mobile",
   },
 ] as const;
 
@@ -51,9 +49,9 @@ const Home: React.FC = () => {
 
           <Link
             to="/login"
-            className="bg-white/90 hover:bg-white text-[#252b42] border border-slate-200/80 rounded-lg px-4 py-2 text-sm font-medium shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-offset-2"
+            className="text-sm font-medium text-[#252b42] hover:text-[#007AFF] px-3 py-2 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-offset-2"
           >
-            Login
+            Log in
           </Link>
         </nav>
       </header>
@@ -67,22 +65,22 @@ const Home: React.FC = () => {
             className="flex-1 w-full max-w-xl text-center md:text-left flex flex-col items-center md:items-start animate-fade-up motion-reduce:animate-none"
             style={{ animationDelay: "0ms" }}
           >
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.15] text-[#252b42]">
+            <h1 className="text-4xl sm:text-5xl font-semibold tracking-[-0.02em] leading-[1.1] text-[#252b42]">
               Stay Organized with{" "}
               <AlistoWordmark />
             </h1>
 
             <p className="mt-4 max-w-md text-base sm:text-lg leading-relaxed text-slate-600">
-              Your Plans, Your Moves, AListō Grooves. Manage tasks effortlessly,
-              stay on top of your to-dos, and get things done—your way.
+              Your Plans, Your Moves, AListō Grooves. Capture daily tasks,
+              organize projects, and focus on Today without the clutter.
             </p>
 
             <div className="mt-8 w-full sm:w-auto flex flex-wrap items-center justify-center md:justify-start gap-3">
               <Link
                 to="/register"
-                className="w-full sm:w-auto text-center bg-[#007AFF] hover:bg-[#0066D6] active:bg-[#0057B8] text-white font-semibold px-6 py-3 rounded-xl shadow-md shadow-blue-500/20 transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-offset-2"
+                className="w-full sm:w-auto text-center bg-[#007AFF] hover:bg-[#0066D6] active:bg-[#0057B8] text-white font-medium px-6 py-3 rounded-xl shadow-sm transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-offset-2"
               >
-                Create an Account
+                Create an account
               </Link>
             </div>
           </div>
@@ -101,7 +99,7 @@ const Home: React.FC = () => {
             <img
               src="/cat.png"
               alt="Pixel art cat resting on a desktop computer displaying the AListō logo"
-              className="relative z-10 w-[78%] h-auto [image-rendering:pixelated] drop-shadow-sm animate-float motion-reduce:animate-none will-change-transform"
+              className="relative z-10 w-[78%] h-auto [image-rendering:pixelated]"
             />
           </div>
         </section>
@@ -114,13 +112,11 @@ const Home: React.FC = () => {
           {FEATURES.map(({ icon: Icon, title, description }, index) => (
             <div
               key={title}
-              className="bg-white/80 backdrop-blur-sm border border-white/90 rounded-2xl p-5 shadow-sm text-left animate-fade-up motion-reduce:animate-none transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-md"
-              style={{ animationDelay: `${160 + index * 70}ms` }}
+              className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm text-left animate-fade-up motion-reduce:animate-none"
+              style={{ animationDelay: `${160 + index * 50}ms` }}
             >
-              <div className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#007AFF]/10 text-[#007AFF] mb-3">
-                <Icon className="w-5 h-5" aria-hidden="true" />
-              </div>
-              <h2 className="text-base font-semibold text-[#252b42]">{title}</h2>
+              <Icon className="w-[18px] h-[18px] text-slate-500 mb-3" strokeWidth={1.5} aria-hidden="true" />
+              <h2 className="text-base font-medium text-[#252b42]">{title}</h2>
               <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
                 {description}
               </p>
@@ -158,12 +154,11 @@ const Home: React.FC = () => {
             key={`${cloud.src}-${index}`}
             src={cloud.src}
             alt=""
-            className={`absolute left-0 h-auto ${cloud.width} animate-cloud motion-reduce:animate-none will-change-transform`}
+            className={`absolute h-auto ${cloud.width}`}
             style={{
               top: cloud.top,
+              left: cloud.left,
               opacity: cloud.opacity,
-              animationDuration: cloud.duration,
-              animationDelay: cloud.delay,
             }}
           />
         ))}
