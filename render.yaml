@@ -3,7 +3,7 @@ services:
     name: alisto-backend
     runtime: python
     rootDir: backend
-    buildCommand: "./build.sh"
+    buildCommand: "bash build.sh"
     startCommand: "gunicorn todo_project.wsgi:application"
     envVars:
       - key: SECRET_KEY
