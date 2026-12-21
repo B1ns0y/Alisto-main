@@ -21,7 +21,7 @@ services:
         sync: false
 
   - type: web
-    name: alisto
+    name: alisto-todolist
     runtime: static
     rootDir: frontend
     buildCommand: "npm install && npm run build"

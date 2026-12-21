@@ -97,17 +97,17 @@ This repository includes a [render.yaml](render.yaml) Blueprint that provisions:
 
 - `alisto-db` — PostgreSQL database
 - `alisto-backend` — Django Web Service (`bash build.sh` runs installs, `collectstatic`, and `migrate`)
-- `alisto` — Vite Static Site with SPA rewrite (`/* → /index.html`)
+- `alisto-todolist` — Vite Static Site with SPA rewrite (`/* → /index.html`)
 
 ### Steps
 
 1. In the **Render Dashboard**, choose **New + → Blueprint** and connect this repository (`main` branch).
 2. After the services are created, set the remaining environment variables:
-   - **`alisto`:**
+   - **`alisto-todolist`:**
      - `VITE_API_BASE_URL` = `https://<your-backend>.onrender.com/api` *(include `/api`)*
    - **`alisto-backend`:**
-     - `FRONTEND_URL` = `https://alisto.onrender.com`
-     - `CORS_ALLOWED_ORIGINS` = `https://alisto.onrender.com`
-3. Redeploy `alisto` so Vite bakes in `VITE_API_BASE_URL`.
+     - `FRONTEND_URL` = `https://alisto-todolist.onrender.com`
+     - `CORS_ALLOWED_ORIGINS` = `https://alisto-todolist.onrender.com`
+3. Redeploy `alisto-todolist` so Vite bakes in `VITE_API_BASE_URL`.
 
 > `SECRET_KEY`, `DEBUG=False`, `DATABASE_URL`, and `RENDER_EXTERNAL_HOSTNAME` are configured automatically by Render and `backend/todo_project/settings.py`.
