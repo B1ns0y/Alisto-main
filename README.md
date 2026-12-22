@@ -7,6 +7,10 @@
 
 <h3 align="center">Your Plans, Your Moves, AListō Grooves.</h3>
 
+<p align="center">
+  <a href="https://alisto-todolist.onrender.com"><strong>Live App → alisto-todolist.onrender.com</strong></a>
+</p>
+
 AListō is a lightweight, responsive personal task management and to-do web app designed for students and young professionals to capture daily tasks, set deadlines and priorities, organize projects, and stay on top of their day across desktop and mobile.
 
 ## Features
