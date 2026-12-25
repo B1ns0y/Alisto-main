@@ -1,3 +1,5 @@
+import os
+from PIL import Image, UnidentifiedImageError
 from django.shortcuts import get_object_or_404
 from rest_framework import viewsets, filters, serializers, permissions, status, generics
 from rest_framework.permissions import IsAuthenticated
@@ -14,6 +16,33 @@ from .utils import notify_upcoming_tasks
 from .serializers import TaskSerializer, SettingsSerializer, ProjectSerializer
 
 User = get_user_model()
+
+MAX_UPLOAD_SIZE_BYTES = 5 * 1024 * 1024
+ALLOWED_IMAGE_EXTENSIONS = {'.jpg', '.jpeg', '.png', '.webp'}
+ALLOWED_IMAGE_CONTENT_TYPES = {'image/jpeg', 'image/png', 'image/webp'}
+
+
+def validate_uploaded_image(uploaded_file):
+    """Ensure uploaded profile picture is a real, safe JPG/PNG/WebP image under 5MB."""
+    if uploaded_file.size > MAX_UPLOAD_SIZE_BYTES:
+        return "Image size must not exceed 5 MB."
+
+    ext = os.path.splitext(uploaded_file.name or "")[1].lower()
+    if ext not in ALLOWED_IMAGE_EXTENSIONS:
+        return "Only JPG, PNG, and WebP images are allowed."
+
+    if uploaded_file.content_type not in ALLOWED_IMAGE_CONTENT_TYPES:
+        return "Invalid image content type. Only JPG, PNG, and WebP are allowed."
+
+    try:
+        uploaded_file.seek(0)
+        with Image.open(uploaded_file) as img:
+            img.verify()
+        uploaded_file.seek(0)
+    except (UnidentifiedImageError, OSError, SyntaxError):
+        return "Uploaded file is not a valid image."
+
+    return None
 
 
 class ProjectViewSet(viewsets.ModelViewSet):
@@ -91,10 +120,21 @@ class UploadProfilePictureView(APIView):
         if "profile_picture" not in request.FILES:
             return Response({"error": "No image uploaded"}, status=status.HTTP_400_BAD_REQUEST)
 
-        user.profile_picture = request.FILES["profile_picture"]
+        uploaded_file = request.FILES["profile_picture"]
+        validation_error = validate_uploaded_image(uploaded_file)
+        if validation_error:
+            return Response({"error": validation_error}, status=status.HTTP_400_BAD_REQUEST)
+
+        user.profile_picture = uploaded_file
         user.save()
 
-        return Response({"message": "Profile picture updated successfully", "profile_picture": user.profile_picture.url}, status=status.HTTP_200_OK)
+        return Response(
+            {
+                "message": "Profile picture updated successfully",
+                "profile_picture": request.build_absolute_uri(user.profile_picture.url),
+            },
+            status=status.HTTP_200_OK,
+        )
 
 
 ### 🟢 TASK MANAGEMENT ###
@@ -109,16 +149,9 @@ class CreateTaskView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request):
-        data = request.data.copy()
-        print(f"Request data before processing: {data}")
-        print(f"Authenticated user: {request.user.id}")
-        
-        # Add the user to the data before validation
-        data['user'] = request.user.id
-        
-        serializer = TaskSerializer(data=data, context={'request': request})
+        serializer = TaskSerializer(data=request.data, context={'request': request})
         if serializer.is_valid():
-            serializer.save()  # This will use the validated data
+            serializer.save(user=request.user)
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
@@ -130,7 +163,12 @@ def update_task(request, task_id):
     except Task.DoesNotExist:
         return Response({"detail": "Task not found"}, status=status.HTTP_404_NOT_FOUND)
 
-    serializer = TaskSerializer(task, data=request.data, partial=True)
+    serializer = TaskSerializer(
+        task,
+        data=request.data,
+        partial=True,
+        context={'request': request},
+    )
     if serializer.is_valid():
         serializer.save()
         return Response(serializer.data, status=status.HTTP_200_OK)

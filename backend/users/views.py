@@ -71,6 +71,7 @@ class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
 
 class CustomTokenObtainPairView(TokenObtainPairView):
     serializer_class = CustomTokenObtainPairSerializer
+    throttle_scope = 'auth'
 
 @api_view(['POST', 'PUT'])
 @permission_classes([IsAuthenticated])
@@ -88,6 +89,7 @@ class RegisterView(generics.CreateAPIView):
     queryset = CustomUser.objects.all()
     serializer_class = RegisterSerializer
     permission_classes = [AllowAny]
+    throttle_scope = 'auth'
 
     def validate_password(self, password):
         """Ensure password is at least 6 characters long."""
@@ -141,6 +143,7 @@ class CustomLoginSerializer(TokenObtainPairSerializer):
 
 class UserLoginView(TokenObtainPairView):
     serializer_class = CustomLoginSerializer
+    throttle_scope = 'auth'
 
     def post(self, request, *args, **kwargs):
         identifier = (request.data.get('username') or '').strip()

@@ -1,9 +1,11 @@
+import re
 from django.utils import timezone 
 from rest_framework import serializers
 from .models import *
 from django.contrib.auth import get_user_model
 
 User = get_user_model()
+USERNAME_PATTERN = re.compile(r'^[A-Za-z0-9._-]{3,30}$')
 
 class ProjectSerializer(serializers.ModelSerializer):
     task_count = serializers.SerializerMethodField()
@@ -47,6 +49,15 @@ class TaskSerializer(serializers.ModelSerializer):
             "is_important", "is_completed", "deadline", "user", "project",
             "created_at", "updated_at"
         ]
+        read_only_fields = ["id", "user", "created_at", "updated_at"]
+
+    def validate_project(self, value):
+        if value is not None:
+            request = self.context.get("request")
+            user = getattr(request, "user", None)
+            if not user or user.is_anonymous or value.user_id != user.id:
+                raise serializers.ValidationError("Invalid project.")
+        return value
     
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -70,6 +81,14 @@ class SettingsSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = ["username", "password", "profile_picture"]
+
+    def validate_username(self, value):
+        cleaned = (value or "").strip()
+        if not USERNAME_PATTERN.match(cleaned):
+            raise serializers.ValidationError(
+                "Username must be 3-30 characters and contain only letters, numbers, dots, underscores, or hyphens."
+            )
+        return cleaned
 
     def update(self, instance, validated_data):
         # Update username

@@ -1,7 +1,19 @@
+import re
 from rest_framework import serializers
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from .models import AVATAR_CHOICES, CustomUser, DEFAULT_AVATAR
+
+USERNAME_PATTERN = re.compile(r'^[A-Za-z0-9._-]{3,30}$')
+
+
+def _validate_safe_username(value: str) -> str:
+    cleaned = (value or "").strip()
+    if not USERNAME_PATTERN.match(cleaned):
+        raise serializers.ValidationError(
+            "Username must be 3-30 characters and contain only letters, numbers, dots, underscores, or hyphens."
+        )
+    return cleaned
 
 class CustomUserSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True, required=False)
@@ -9,6 +21,9 @@ class CustomUserSerializer(serializers.ModelSerializer):
     class Meta:
         model = CustomUser
         fields = ['username', 'avatar', 'password']
+
+    def validate_username(self, value):
+        return _validate_safe_username(value)
 
     def validate_avatar(self, value):
         if not value:
@@ -38,6 +53,9 @@ class RegisterSerializer(serializers.ModelSerializer):
         model = CustomUser
         fields = ["full_name", "username", "password", "confirm_password"]
         extra_kwargs = {"password": {"write_only": True}}
+
+    def validate_username(self, value):
+        return _validate_safe_username(value)
 
     def validate(self, data):
         """Ensure passwords match and follow security rules."""

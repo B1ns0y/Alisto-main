@@ -48,13 +48,18 @@ urlpatterns = [
     path('api/todos/clear_completed/', clear_completed_tasks, name='clear-completed-tasks'),
     path('api/todos/notifications/', task_notifications, name='task-notifications'),
     path('api/todos/progress/', progress_tracker, name='progress-tracker'),
-    path('api-auth/', include('rest_framework.urls')),
     path('api/auth/user', UserDetailView.as_view(), name='user-detail'),
     path('api/', include('todos.urls')),
     path('api/', include('users.urls')),
     path('api/', include(router.urls)),
-    path('admin/', admin.site.urls),
 ]
+
+if settings.DEBUG:
+    urlpatterns.append(path('api-auth/', include('rest_framework.urls')))
+
+if settings.ADMIN_URL:
+    admin_path = settings.ADMIN_URL if settings.ADMIN_URL.endswith('/') else f"{settings.ADMIN_URL}/"
+    urlpatterns.append(path(admin_path, admin.site.urls))
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
